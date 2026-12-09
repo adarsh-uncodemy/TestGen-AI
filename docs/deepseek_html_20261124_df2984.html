@@ -1,0 +1,1737 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TestGen AI — Documentation · Uncodemy</title>
+<link rel="icon" href="https://uncodemy.com/image/logo.png" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ============================ DESIGN TOKENS ============================ */
+:root{
+  --sans:"Poppins",system-ui,-apple-system,sans-serif;
+  --display:"Space Grotesk","Poppins",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+
+  --ink-900:#140c05; --ink-800:#24170b; --ink-700:#3d2b18;
+  --ink-600:#574130; --ink-500:#7a6250; --ink-400:#a08b78;
+
+  --paper:#fdfbf7; --paper-2:#faf5ee; --paper-3:#f4ebe0;
+
+  --o-50:#fff7ed; --o-100:#ffedd5; --o-200:#fed7aa; --o-300:#fdba74;
+  --o-400:#fb923c; --o-500:#f97316; --o-600:#ea580c; --o-700:#c2410c;
+  --o-800:#9a3412; --o-900:#7c2d12;
+
+  --ok:#0f9d58; --ok-bg:#e9f8f0;
+  --warn:#d97706; --warn-bg:#fef4e2;
+  --err:#dc2626; --err-bg:#fdecec;
+
+  --line:rgba(36,23,11,.07); --line-2:rgba(36,23,11,.11);
+
+  --r-sm:10px; --r:14px; --r-lg:20px; --r-xl:26px;
+
+  --sh-1:0 1px 2px rgba(36,23,11,.05);
+  --sh-2:0 2px 4px rgba(36,23,11,.04),0 4px 12px -4px rgba(36,23,11,.06);
+  --sh-3:0 4px 8px rgba(36,23,11,.04),0 12px 28px -8px rgba(36,23,11,.10);
+  --sh-4:0 8px 16px rgba(36,23,11,.05),0 24px 48px -12px rgba(36,23,11,.14);
+
+  --grad-brand:linear-gradient(135deg,#fb923c 0%,#f97316 40%,#ea580c 100%);
+  --grad-text:linear-gradient(135deg,#f97316 0%,#ea580c 50%,#c2410c 100%);
+  --grad-subtle:linear-gradient(180deg,#ffffff 0%,#fdfbf7 100%);
+
+  --code-bg:#14100b; --code-tx:#f4e6d4; --code-line:rgba(255,255,255,.06);
+}
+
+/* ============================ BASE ============================ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;color:var(--ink-800);font-family:var(--sans);
+  font-size:15.5px;line-height:1.7;-webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;background:var(--paper);
+  overflow-x:hidden;position:relative;
+}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+a{color:var(--o-700);text-decoration:none;transition:color .18s}
+a:hover{color:var(--o-800)}
+img{max-width:100%;display:block}
+code{font-family:var(--mono)}
+button{font:inherit}
+
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 500px at 12% -5%,rgba(249,115,22,.10),transparent 60%),
+    radial-gradient(700px 420px at 95% 8%,rgba(251,146,60,.09),transparent 60%),
+    radial-gradient(1000px 700px at 50% 105%,rgba(234,88,12,.06),transparent 55%);
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.035;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+body > *{position:relative;z-index:2}
+
+.icon{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.icon-sm{width:16px;height:16px}
+
+.progress-bar{position:fixed;top:0;left:0;right:0;height:2px;background:transparent;z-index:200;pointer-events:none}
+.progress-bar span{display:block;height:100%;width:0%;
+  background:var(--grad-brand);box-shadow:0 0 12px rgba(249,115,22,.5);
+  transition:width .08s linear}
+
+/* ============================ HEADER ============================ */
+.site-header{position:sticky;top:0;z-index:100;
+  background:rgba(253,251,247,.72);
+  -webkit-backdrop-filter:saturate(180%) blur(22px);
+  backdrop-filter:saturate(180%) blur(22px);
+  border-bottom:1px solid var(--line)}
+.header-inner{max-width:1280px;margin:0 auto;padding:0 clamp(16px,3vw,32px);
+  height:66px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;color:inherit;flex:0 0 auto}
+.brand:hover{color:inherit}
+.brand-mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:var(--grad-brand);
+  box-shadow:0 8px 20px -8px rgba(234,88,12,.6),inset 0 1px 0 rgba(255,255,255,.35);
+  position:relative;overflow:hidden}
+.brand-mark::after{content:"";position:absolute;inset:-50%;
+  background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.5) 50%,transparent 60%);
+  transform:translateX(-70%);animation:sweep 8s ease-in-out infinite}
+@keyframes sweep{0%,60%,100%{transform:translateX(-70%)}75%{transform:translateX(70%)}}
+.brand-mark svg{width:22px;height:22px;color:#fff;position:relative;z-index:1}
+.brand-text{line-height:1.15}
+.brand-text strong{display:block;font-family:var(--display);font-size:.95rem;
+  font-weight:600;letter-spacing:-.02em;color:var(--ink-900)}
+.brand-text span{font-size:.66rem;color:var(--ink-500);font-weight:500;letter-spacing:.02em}
+.header-nav{display:flex;align-items:center;gap:2px;margin-left:auto;
+  overflow-x:auto;scrollbar-width:none;padding:3px;
+  background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:999px}
+.header-nav::-webkit-scrollbar{display:none}
+.header-nav a{padding:7px 13px;border-radius:999px;font-size:.78rem;
+  font-weight:500;color:var(--ink-600);white-space:nowrap;transition:background .16s,color .16s}
+.header-nav a:hover{background:var(--o-50);color:var(--o-700)}
+.header-cta{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;
+  padding:9px 16px;border-radius:10px;background:var(--grad-brand);
+  color:#fff !important;font-size:.78rem;font-weight:600;
+  box-shadow:0 8px 20px -8px rgba(234,88,12,.5),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .16s,filter .16s}
+.header-cta:hover{transform:translateY(-1px);filter:brightness(1.05)}
+@media(max-width:960px){.header-nav{display:none}}
+
+/* ============================ LAYOUT ============================ */
+.layout{max-width:1280px;margin:0 auto;padding:40px clamp(16px,3vw,32px) 80px;
+  display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}
+@media(max-width:1080px){.layout{grid-template-columns:minmax(0,1fr)}}
+
+/* ============================ HERO ============================ */
+.hero{position:relative;border-radius:var(--r-xl);padding:clamp(32px,5vw,56px);
+  margin-bottom:8px;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,250,245,.85)) padding-box,
+    linear-gradient(135deg,rgba(249,115,22,.28),rgba(251,146,60,.06) 60%,rgba(234,88,12,.18)) border-box;
+  border:1.5px solid transparent;
+  box-shadow:var(--sh-4),inset 0 1px 0 rgba(255,255,255,.9);
+  overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;width:420px;height:420px;
+  top:-180px;right:-140px;background:radial-gradient(circle,rgba(249,115,22,.28),transparent 65%);
+  border-radius:50%;z-index:-1;filter:blur(20px);animation:float 14s ease-in-out infinite}
+.hero::after{content:"";position:absolute;width:320px;height:320px;
+  bottom:-160px;left:-120px;background:radial-gradient(circle,rgba(251,146,60,.18),transparent 65%);
+  border-radius:50%;z-index:-1;filter:blur(20px);animation:float 18s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-20px,20px) scale(1.08)}}
+
+.hero-badge{display:inline-flex;align-items:center;gap:8px;
+  padding:6px 12px 6px 10px;border-radius:999px;background:rgba(255,255,255,.85);
+  border:1px solid var(--o-200);font-size:.72rem;font-weight:600;color:var(--o-800);
+  letter-spacing:.02em;box-shadow:0 1px 2px rgba(36,23,11,.04);margin-bottom:22px}
+.hero-badge .pulse{width:7px;height:7px;border-radius:50%;background:var(--o-500);
+  box-shadow:0 0 0 0 rgba(249,115,22,.6);animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(249,115,22,.55)}100%{box-shadow:0 0 0 10px rgba(249,115,22,0)}}
+
+.hero-title{font-family:var(--display);font-size:clamp(1.85rem,4.4vw,3.05rem);
+  font-weight:600;letter-spacing:-.035em;line-height:1.08;color:var(--ink-900);max-width:22ch}
+.hero-title .grad{background:var(--grad-text);-webkit-background-clip:text;
+  background-clip:text;color:transparent;background-size:200% 200%;animation:shift 6s ease-in-out infinite}
+@keyframes shift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero-sub{margin-top:18px;font-size:1rem;line-height:1.65;color:var(--ink-600);max-width:56ch}
+.hero-stats{display:flex;flex-wrap:wrap;gap:32px;margin-top:32px;padding-top:26px;
+  border-top:1px dashed var(--line-2)}
+.hero-stat strong{display:block;font-family:var(--display);font-size:1.5rem;
+  font-weight:600;letter-spacing:-.03em;color:var(--ink-900);line-height:1.1}
+.hero-stat span{display:block;font-size:.72rem;color:var(--ink-500);font-weight:500;
+  margin-top:3px;letter-spacing:.03em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;
+  font-size:.82rem;font-weight:600;letter-spacing:-.005em;cursor:pointer;
+  transition:transform .16s,box-shadow .16s,background .16s,color .16s;
+  border:1px solid transparent}
+.btn .icon{width:16px;height:16px}
+.btn-primary{background:var(--grad-brand);color:#fff !important;
+  box-shadow:0 10px 24px -10px rgba(234,88,12,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-primary:hover{transform:translateY(-1px);color:#fff;
+  box-shadow:0 14px 28px -10px rgba(234,88,12,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-ghost{background:rgba(255,255,255,.7);color:var(--ink-800);border-color:var(--line-2)}
+.btn-ghost:hover{background:#fff;border-color:var(--o-300);color:var(--o-800);transform:translateY(-1px)}
+
+/* ============================ SECTIONS ============================ */
+.doc-section{scroll-margin-top:96px;padding:44px 0;border-bottom:1px solid var(--line)}
+.doc-section:last-child{border-bottom:0}
+.kicker{display:inline-flex;align-items:center;gap:10px;margin-bottom:16px}
+.kicker-num{font-family:var(--mono);font-size:.66rem;font-weight:600;color:var(--o-700);
+  background:var(--o-50);border:1px solid var(--o-200);padding:3px 8px;border-radius:6px;letter-spacing:.02em}
+.kicker-text{display:inline-flex;align-items:center;gap:7px;font-family:var(--display);
+  font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-600)}
+.kicker-text .icon{width:14px;height:14px;color:var(--o-600)}
+.doc-section h2{font-family:var(--display);font-size:clamp(1.4rem,3vw,1.95rem);
+  font-weight:600;letter-spacing:-.03em;line-height:1.15;color:var(--ink-900);max-width:30ch}
+.doc-section h3{font-family:var(--display);font-size:1.12rem;font-weight:600;
+  letter-spacing:-.02em;margin:34px 0 12px;color:var(--ink-900);display:flex;align-items:center;gap:10px}
+.doc-section h3::before{content:"";width:4px;height:16px;border-radius:99px;
+  background:var(--grad-brand);flex:0 0 auto}
+.doc-section h4{font-size:.94rem;font-weight:600;margin:20px 0 8px;color:var(--ink-900)}
+.doc-section p{color:var(--ink-700);margin-top:12px;font-size:.93rem}
+.doc-section p.lead{font-size:1rem;color:var(--ink-600);margin-top:14px;max-width:62ch}
+.doc-section ul,.doc-section ol{margin-top:14px;padding-left:22px;color:var(--ink-700);font-size:.93rem}
+.doc-section li{margin-bottom:8px}
+.doc-section li::marker{color:var(--o-500)}
+.doc-section li strong{color:var(--ink-900);font-weight:600}
+.doc-section code:not(pre code){background:var(--o-50);color:var(--o-800);
+  padding:2px 6px;border-radius:5px;font-size:.84em;font-weight:500;
+  border:1px solid var(--o-100);word-break:break-word}
+
+/* callouts */
+.callout{display:flex;gap:14px;padding:16px 18px;border-radius:var(--r);
+  margin-top:22px;font-size:.87rem;line-height:1.65;border:1px solid;border-left-width:3px;position:relative}
+.callout .ico{flex:0 0 auto;width:30px;height:30px;border-radius:8px;display:grid;
+  place-items:center;font-size:.95rem;background:rgba(255,255,255,.7)}
+.callout p{margin:0;color:inherit;font-size:.87rem}
+.callout p + p{margin-top:5px}
+.callout strong{display:block;margin-bottom:2px;font-weight:600}
+.callout.info{background:rgba(255,247,237,.7);border-color:var(--o-200);border-left-color:var(--o-500);color:var(--o-900)}
+.callout.tip{background:rgba(233,248,240,.7);border-color:#c6ebd6;border-left-color:var(--ok);color:#085e35}
+.callout.warn{background:rgba(254,244,226,.75);border-color:#f5dcb3;border-left-color:var(--warn);color:#7c4a06}
+.callout.danger{background:rgba(253,236,236,.75);border-color:#f6c9c9;border-left-color:var(--err);color:#8f1919}
+
+/* feature grid */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:14px;margin-top:24px}
+.feature-card{position:relative;padding:22px 20px;border-radius:var(--r);
+  background:var(--grad-subtle);border:1px solid var(--line);box-shadow:var(--sh-1);
+  transition:transform .22s cubic-bezier(.4,0,.2,1),box-shadow .22s,border-color .22s;overflow:hidden}
+.feature-card::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(249,115,22,.4),transparent);
+  opacity:0;transition:opacity .22s}
+.feature-card:hover{transform:translateY(-4px);box-shadow:var(--sh-3);border-color:var(--o-200)}
+.feature-card:hover::before{opacity:1}
+.feature-card .fi{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#fff,var(--o-50));color:var(--o-700);
+  border:1px solid var(--o-200);box-shadow:inset 0 1px 0 #fff,0 4px 10px -4px rgba(234,88,12,.2);
+  margin-bottom:14px}
+.feature-card .fi .icon{width:20px;height:20px}
+.feature-card h4{margin:0 0 5px;font-family:var(--display);font-size:.92rem;
+  font-weight:600;letter-spacing:-.01em;color:var(--ink-900)}
+.feature-card p{margin:0;font-size:.82rem;color:var(--ink-600);line-height:1.55}
+
+/* flow */
+.flow{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:0;margin-top:26px;padding:26px 22px;background:rgba(255,255,255,.55);
+  border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--sh-2),inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.flow::before{content:"";position:absolute;top:52px;left:10%;right:10%;height:1px;
+  background:repeating-linear-gradient(90deg,var(--o-200) 0,var(--o-200) 4px,transparent 4px,transparent 10px);
+  z-index:0}
+.flow-step{position:relative;z-index:1;display:flex;flex-direction:column;
+  align-items:center;text-align:center;gap:10px;padding:4px 6px}
+.flow-step .fs-icon{width:50px;height:50px;border-radius:14px;display:grid;
+  place-items:center;background:var(--grad-brand);color:#fff;
+  box-shadow:0 10px 22px -10px rgba(234,88,12,.55),inset 0 1px 0 rgba(255,255,255,.3);
+  transition:transform .22s}
+.flow-step:hover .fs-icon{transform:translateY(-3px) scale(1.04)}
+.flow-step .fs-icon .icon{width:22px;height:22px}
+.flow-step .fs-title{font-family:var(--display);font-size:.78rem;font-weight:600;
+  color:var(--ink-900);letter-spacing:-.01em}
+.flow-step .fs-sub{font-size:.68rem;color:var(--ink-500);line-height:1.35}
+@media(max-width:760px){
+  .flow{grid-template-columns:1fr;gap:4px;padding:20px 14px}
+  .flow::before{display:none}
+  .flow-step{flex-direction:row;text-align:left;gap:14px;padding:8px 10px}
+  .flow-step .fs-icon{width:42px;height:42px;flex:0 0 auto}
+  .flow-step .fs-text{display:flex;flex-direction:column}
+}
+
+/* architecture */
+.arch{margin-top:26px;padding:26px 22px;border-radius:var(--r-lg);
+  border:1px solid var(--line);
+  background:
+    radial-gradient(circle at 18% 0%,rgba(249,115,22,.08),transparent 45%),
+    radial-gradient(circle at 90% 100%,rgba(251,146,60,.07),transparent 40%),
+    rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.arch-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:14px}
+.arch-row:last-child{margin-bottom:0}
+.arch-box{flex:1 1 150px;max-width:240px;min-width:140px;padding:13px 15px;
+  border-radius:var(--r-sm);background:rgba(255,255,255,.85);
+  border:1px solid var(--line);box-shadow:var(--sh-1);
+  transition:transform .18s,box-shadow .18s}
+.arch-box:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
+.arch-box .ab-tag{font-family:var(--mono);font-size:.55rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--o-700);
+  margin-bottom:6px;display:block}
+.arch-box .ab-title{font-family:var(--display);font-size:.82rem;font-weight:600;
+  color:var(--ink-900);display:block;margin-bottom:3px}
+.arch-box .ab-desc{font-size:.72rem;color:var(--ink-500);line-height:1.45}
+.arch-box.core{border:1.5px solid transparent;
+  background:linear-gradient(135deg,#fff,var(--o-50)) padding-box,var(--grad-brand) border-box;
+  box-shadow:0 8px 24px -14px rgba(234,88,12,.45)}
+.arch-box.core .ab-title{color:var(--o-800)}
+.arch-divider{text-align:center;color:var(--o-300);font-size:1rem;
+  margin:2px 0 10px;letter-spacing:10px}
+@media(max-width:720px){.arch-box{max-width:100%}}
+
+/* code block */
+.code-block{margin-top:20px;border-radius:var(--r);overflow:hidden;
+  background:var(--code-bg);border:1px solid rgba(249,115,22,.22);
+  box-shadow:0 24px 60px -32px rgba(20,16,11,.65),inset 0 1px 0 rgba(255,255,255,.04)}
+.code-head{display:flex;align-items:center;gap:10px;padding:11px 15px;
+  background:rgba(249,115,22,.06);border-bottom:1px solid var(--code-line);
+  font-family:var(--mono);font-size:.68rem;font-weight:500;
+  letter-spacing:.03em;color:#ffd9b8}
+.code-head .dots{display:inline-flex;gap:6px}
+.code-head .dots i{width:9px;height:9px;border-radius:50%;background:#3d2a1a}
+.code-head .dots i:nth-child(1){background:#ef4444}
+.code-head .dots i:nth-child(2){background:#f59e0b}
+.code-head .dots i:nth-child(3){background:#22c55e}
+.code-head .cname{color:#ffd9b8;font-weight:500}
+.copy-btn{margin-left:auto;border:1px solid rgba(255,217,184,.22);
+  background:rgba(255,255,255,.04);color:#ffd9b8;font-family:var(--sans);
+  font-size:.66rem;font-weight:600;padding:6px 11px;border-radius:7px;
+  cursor:pointer;transition:background .16s,color .16s,border-color .16s}
+.copy-btn:hover{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,217,184,.5)}
+.code-block pre{margin:0;padding:18px 20px;overflow-x:auto;color:var(--code-tx);
+  font-family:var(--mono);font-size:12.5px;line-height:1.7;tab-size:2}
+.code-block pre::-webkit-scrollbar{height:10px}
+.code-block pre::-webkit-scrollbar-thumb{background:rgba(255,217,184,.22);border-radius:99px}
+.code-block pre::-webkit-scrollbar-track{background:transparent}
+.tok-com{color:#a89080;font-style:italic}
+.tok-key{color:#7dd3fc}
+.tok-str{color:#86efac}
+.tok-num{color:#fbbf24}
+.tok-fn{color:#f0abfc}
+.tok-var{color:#fca5a5}
+
+/* tables */
+.table-wrap{margin-top:20px;border:1px solid var(--line);border-radius:var(--r);
+  background:rgba(255,255,255,.7);box-shadow:var(--sh-1);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:480px}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:linear-gradient(180deg,var(--o-50),rgba(255,237,213,.5));
+  font-family:var(--display);font-size:.68rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--o-800)}
+tr{transition:background .14s}
+tr:hover td{background:rgba(255,247,237,.5)}
+tr:last-child td{border-bottom:0}
+td code{background:var(--o-50);color:var(--o-800);padding:2px 6px;
+  border-radius:4px;font-size:.82em;white-space:nowrap;border:1px solid var(--o-100)}
+
+/* severity tags */
+.sev{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.62rem;
+  font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  font-family:var(--sans);line-height:1.6}
+.sev.critical{background:var(--err-bg);color:#991b1b}
+.sev.high{background:#ffedd5;color:#9a3412}
+.sev.medium{background:var(--warn-bg);color:#7c4a06}
+.sev.low{background:var(--ok-bg);color:#085e35}
+
+/* FAQ */
+.faq{margin-top:20px;display:grid;gap:10px}
+details{border:1px solid var(--line);border-radius:var(--r);
+  background:rgba(255,255,255,.72);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+details[open]{border-color:var(--o-200);box-shadow:0 8px 24px -18px rgba(234,88,12,.4)}
+summary{cursor:pointer;padding:16px 18px;font-family:var(--display);
+  font-weight:500;font-size:.9rem;color:var(--ink-900);list-style:none;
+  display:flex;align-items:center;gap:12px;transition:background .16s}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:rgba(255,247,237,.5)}
+summary::before{content:"+";flex:0 0 auto;width:22px;height:22px;border-radius:7px;
+  display:grid;place-items:center;background:var(--o-50);color:var(--o-700);
+  font-family:var(--sans);font-weight:600;font-size:.95rem;line-height:1;
+  border:1px solid var(--o-200);transition:transform .22s,background .2s}
+details[open] summary::before{content:"−";transform:rotate(180deg);background:var(--o-100)}
+details .faq-body{padding:0 18px 18px 52px;font-size:.86rem;color:var(--ink-700);line-height:1.68}
+details .faq-body p{margin:0;font-size:.86rem}
+
+/* badges */
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;
+  border-radius:999px;font-size:.71rem;font-weight:500;border:1px solid var(--line-2);
+  background:rgba(255,255,255,.75);color:var(--ink-700);
+  transition:transform .15s,border-color .15s,background .15s}
+.badge:hover{transform:translateY(-1px);border-color:var(--o-300);background:#fff}
+.badge .icon{width:13px;height:13px;color:var(--o-600)}
+.badge.b-blue{background:var(--o-50);border-color:var(--o-200);color:var(--o-800)}
+.badge.b-orange{background:#fef3c7;border-color:#fde68a;color:#92400e}
+.badge.b-green{background:var(--ok-bg);border-color:#c6ebd6;color:#085e35}
+
+/* steps */
+.steps-list{list-style:none;padding:0;margin-top:22px;display:grid;gap:12px;counter-reset:step}
+.steps-list li{position:relative;counter-increment:step;padding:18px 20px 18px 66px;
+  border:1px solid var(--line);border-radius:var(--r);background:rgba(255,255,255,.75);
+  box-shadow:var(--sh-1);transition:border-color .18s,box-shadow .18s}
+.steps-list li:hover{border-color:var(--o-200);box-shadow:var(--sh-2)}
+.steps-list li::before{content:counter(step,decimal-leading-zero);position:absolute;
+  left:17px;top:18px;width:34px;height:34px;border-radius:10px;
+  display:grid;place-items:center;background:var(--grad-brand);color:#fff;
+  font-family:var(--mono);font-weight:600;font-size:.78rem;
+  box-shadow:0 10px 20px -10px rgba(234,88,12,.55)}
+.steps-list li strong{display:block;font-family:var(--display);font-size:.92rem;
+  font-weight:600;margin-bottom:3px;color:var(--ink-900)}
+.steps-list li p{margin:0;font-size:.84rem;color:var(--ink-600);line-height:1.55}
+
+/* file tree */
+.file-tree{margin-top:20px;padding:20px;border-radius:var(--r);
+  background:rgba(255,250,245,.7);border:1px solid var(--line);
+  font-family:var(--mono);font-size:.8rem;line-height:1.85;color:var(--ink-700);
+  overflow-x:auto;white-space:pre}
+.file-tree .dir{color:var(--o-700);font-weight:600}
+.file-tree .cmt{color:var(--ink-400)}
+
+/* ============================ TOC / RAIL ============================ */
+.rail{position:sticky;top:92px;display:grid;gap:18px;align-self:start}
+@media(max-width:1080px){.rail{position:static}}
+.toc{border:1px solid var(--line);border-radius:var(--r-lg);background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  box-shadow:var(--sh-2),inset 0 1px 0 rgba(255,255,255,.9);padding:18px 14px}
+.toc h4{display:flex;align-items:center;gap:8px;padding:0 6px;
+  font-family:var(--display);font-size:.64rem;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-500);margin-bottom:12px}
+.toc h4 .icon{width:13px;height:13px;color:var(--o-600)}
+.toc ol{list-style:none;padding:0;display:grid;gap:2px}
+.toc a{position:relative;display:flex;align-items:center;gap:10px;
+  padding:8px 10px 8px 14px;border-radius:8px;font-size:.78rem;
+  font-weight:500;color:var(--ink-600);line-height:1.35;transition:background .16s,color .16s}
+.toc a::before{content:"";position:absolute;left:4px;top:50%;width:3px;height:0;
+  border-radius:99px;background:var(--grad-brand);transform:translateY(-50%);
+  transition:height .22s cubic-bezier(.4,0,.2,1)}
+.toc a .toc-num{font-family:var(--mono);font-size:.6rem;font-weight:500;
+  color:var(--o-600);opacity:.55;flex:0 0 auto;min-width:16px}
+.toc a:hover{background:var(--o-50);color:var(--o-800)}
+.toc a.active{background:var(--o-50);color:var(--o-800);font-weight:600}
+.toc a.active::before{height:60%}
+.toc a.active .toc-num{opacity:1}
+
+/* ============================ DEMO — TESTGEN CONSOLE ============================ */
+.demo-section{margin-top:40px}
+.demo-trigger{text-align:center;padding:40px 20px;background:rgba(255,255,255,.6);
+  border:1px dashed var(--o-300);border-radius:var(--r-lg);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.demo-trigger p{margin-bottom:16px;font-size:.95rem;color:var(--ink-600)}
+.demo-ui{margin-top:24px;background:#fff;border-radius:var(--r-lg);
+  box-shadow:var(--sh-4);border:1px solid var(--line);overflow:hidden;display:none}
+.demo-ui.active{display:block}
+.demo-header{display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;border-bottom:1px solid var(--line);background:var(--paper)}
+.demo-header h4{font-family:var(--display);font-size:1rem;font-weight:600;
+  color:var(--ink-900);margin:0;display:flex;align-items:center;gap:10px}
+.demo-header h4 .d-icon{width:26px;height:26px;border-radius:8px;display:grid;
+  place-items:center;background:var(--grad-brand);color:#fff;
+  box-shadow:0 4px 10px -4px rgba(234,88,12,.5)}
+.demo-header h4 .d-icon .icon{width:14px;height:14px}
+.demo-header .close-demo{background:none;border:none;color:var(--ink-500);
+  cursor:pointer;font-size:1.2rem;padding:4px;line-height:1}
+.demo-header .close-demo:hover{color:var(--ink-900)}
+
+.dash-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  padding:12px 20px;border-bottom:1px solid var(--line);background:#faf8f6}
+.ctrl-group{display:flex;align-items:center;gap:6px;font-size:.74rem;color:var(--ink-600)}
+.ctrl-group label{font-weight:600;font-size:.66rem;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--ink-500)}
+.ctrl-select{font:inherit;font-size:.78rem;padding:7px 10px;border-radius:8px;
+  border:1px solid var(--line-2);background:#fff;color:var(--ink-800);cursor:pointer;
+  outline:none;transition:border-color .15s}
+.ctrl-select:focus{border-color:var(--o-400);box-shadow:0 0 0 3px rgba(249,115,22,.12)}
+.ctrl-actions{margin-left:auto;display:flex;gap:8px}
+.ctrl-actions .btn{padding:7px 12px;font-size:.72rem}
+
+.dash-body{padding:22px}
+
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+@media(max-width:760px){.kpi-row{grid-template-columns:repeat(2,1fr)}}
+.kpi-card{padding:16px 18px;border-radius:var(--r-sm);border:1px solid var(--line);
+  background:var(--grad-subtle);position:relative;overflow:hidden;
+  transition:transform .2s,border-color .2s}
+.kpi-card:hover{transform:translateY(-2px);border-color:var(--o-200)}
+.kpi-card .k-label{font-size:.6rem;font-weight:600;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--ink-500);margin-bottom:6px;
+  display:flex;align-items:center;gap:5px}
+.kpi-card .k-label .icon{width:11px;height:11px;color:var(--o-600)}
+.kpi-card .k-value{font-family:var(--display);font-size:1.55rem;font-weight:700;
+  color:var(--ink-900);line-height:1.05;letter-spacing:-.025em;
+  transition:color .3s}
+.kpi-card .k-value.flash{color:var(--err)}
+.kpi-card .k-sub{font-size:.68rem;color:var(--ink-500);margin-top:5px;
+  display:flex;align-items:center;gap:4px}
+.kpi-card .k-sub .trend{font-weight:600;font-family:var(--mono)}
+.kpi-card .k-sub .trend.up{color:var(--ok)}
+.kpi-card .k-sub .trend.down{color:var(--err)}
+.kpi-card.approved .k-value{color:var(--ok)}
+.kpi-card.pending .k-value{color:var(--warn)}
+
+.trend-card{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;
+  background:#fff;box-shadow:var(--sh-1);margin-bottom:16px}
+.trend-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
+.trend-head h5{margin:0;font-family:var(--display);font-size:.84rem;
+  font-weight:600;color:var(--ink-900)}
+.trend-head .h-sub{font-family:var(--mono);font-size:.6rem;color:var(--ink-400);
+  margin-left:auto;font-weight:500;letter-spacing:.02em}
+.trend-legend{display:flex;gap:14px;font-size:.7rem;color:var(--ink-600);margin-bottom:8px}
+.trend-legend .leg{display:inline-flex;align-items:center;gap:5px}
+.trend-legend .leg-dot{width:8px;height:8px;border-radius:50%}
+.trend-legend .leg-dot.ok{background:#0f9d58}
+.trend-legend .leg-dot.bad{background:#dc2626}
+.trend-legend .leg-dot.oth{background:#fbbf24}
+.trend-chart{width:100%;height:auto;display:block;overflow:visible}
+.chart-grid line{stroke:var(--paper-3);stroke-width:1}
+.chart-axis text{font-family:var(--mono);font-size:10.5px;fill:var(--ink-400)}
+.chart-line-ok{stroke:#0f9d58;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.chart-line-bad{stroke:#dc2626;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.chart-area-bad{fill:url(#badGrad)}
+
+.dash-split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:900px){.dash-split{grid-template-columns:1fr}}
+.split-card{border:1px solid var(--line);border-radius:var(--r);padding:16px;
+  background:#fff;box-shadow:var(--sh-1);min-width:0}
+.split-card h5{margin:0 0 12px;font-family:var(--display);font-size:.84rem;
+  font-weight:600;color:var(--ink-900);display:flex;align-items:center;gap:8px}
+.split-card h5 .h-sub{font-family:var(--mono);font-size:.6rem;color:var(--ink-400);
+  margin-left:auto;font-weight:500;letter-spacing:.02em}
+
+/* test case feed */
+.alert-feed{display:flex;flex-direction:column;gap:8px;max-height:340px;
+  overflow-y:auto;padding-right:4px}
+.alert-feed::-webkit-scrollbar{width:6px}
+.alert-feed::-webkit-scrollbar-thumb{background:var(--o-200);border-radius:99px}
+.alert-item{padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--line);
+  background:var(--paper);display:flex;flex-direction:column;gap:5px;
+  transition:border-color .2s,transform .2s;position:relative}
+.alert-item:hover{border-color:var(--o-200)}
+.alert-item.new{animation:alertIn .5s cubic-bezier(.4,0,.2,1)}
+@keyframes alertIn{
+  from{opacity:0;transform:translateY(-8px);box-shadow:0 0 0 3px rgba(249,115,22,.3)}
+  to{opacity:1;transform:none;box-shadow:none}
+}
+.alert-item .a-top{display:flex;align-items:center;gap:8px}
+.alert-item .a-rule{font-family:var(--mono);font-size:.65rem;font-weight:600;
+  color:var(--o-800);letter-spacing:.02em}
+.alert-item .a-time{margin-left:auto;font-size:.62rem;color:var(--ink-400);
+  font-family:var(--mono);flex:0 0 auto}
+.alert-item .a-desc{font-size:.74rem;color:var(--ink-700);line-height:1.45}
+.alert-item .a-desc strong{font-family:var(--mono);color:var(--ink-900);font-weight:600;
+  font-size:.72rem}
+
+/* test case table */
+.ip-table{width:100%;border-collapse:collapse;font-size:.76rem}
+.ip-table thead th{font-family:var(--display);font-size:.58rem;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--o-800);
+  padding:0 8px 8px;text-align:left;background:none;border-bottom:1px solid var(--line-2)}
+.ip-table thead th:not(:first-child){text-align:right}
+.ip-table thead th:last-child{text-align:center}
+.ip-table tbody td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ip-table tbody tr:last-child td{border-bottom:0}
+.ip-table tbody tr{transition:background .14s}
+.ip-table tbody tr:hover td{background:rgba(255,247,237,.5)}
+.ip-table tbody tr.blocked td{opacity:.55}
+.ip-table tbody td:first-child{font-family:var(--mono);font-size:.7rem;
+  color:var(--ink-900);font-weight:500;white-space:nowrap}
+.ip-table tbody td:not(:first-child):not(:last-child){text-align:right;
+  font-family:var(--mono);font-size:.7rem;color:var(--ink-800)}
+.ip-table tbody td:last-child{text-align:center}
+.score-cell{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.score-bar{width:50px;height:6px;background:var(--paper-3);border-radius:99px;
+  overflow:hidden;flex:0 0 auto}
+.score-fill{height:100%;border-radius:99px;transition:width 1s cubic-bezier(.4,0,.2,1)}
+.score-fill.critical{background:var(--err)}
+.score-fill.high{background:var(--o-600)}
+.score-fill.medium{background:var(--warn)}
+.score-fill.low{background:var(--ok)}
+.score-num{font-family:var(--mono);font-size:.68rem;font-weight:700;
+  color:var(--ink-900);width:22px;text-align:right}
+.block-btn{font-family:var(--sans);font-size:.62rem;font-weight:600;
+  padding:4px 10px;border-radius:6px;border:1px solid var(--o-200);
+  background:var(--o-50);color:var(--o-800);cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;white-space:nowrap}
+.block-btn:hover{background:#fff;border-color:var(--o-400)}
+.block-btn.blocked{background:var(--ok-bg);border-color:#c6ebd6;color:#085e35;
+  cursor:default;pointer-events:none}
+
+.demo-footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  padding:12px 20px;border-top:1px solid var(--line);background:var(--paper);
+  font-size:.72rem;color:var(--ink-500)}
+.demo-footer .pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;
+  border-radius:99px;background:var(--o-50);border:1px solid var(--o-200);
+  color:var(--o-800);font-weight:600;font-size:.66rem}
+.demo-footer .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);
+  box-shadow:0 0 0 0 rgba(15,157,88,.5);animation:pulse 2s infinite}
+.demo-footer .foot-meta{margin-left:auto;font-family:var(--mono);font-size:.66rem;
+  color:var(--ink-400)}
+
+/* ============================ FOOTER ============================ */
+.site-footer{border-top:1px solid var(--line);background:rgba(250,245,238,.7);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  padding:32px clamp(16px,3vw,32px);text-align:center;font-size:.79rem;color:var(--ink-500)}
+.site-footer p strong{color:var(--ink-800);font-weight:600}
+.site-footer .foot-links{display:flex;justify-content:center;flex-wrap:wrap;
+  gap:22px;margin-top:12px}
+.site-footer .foot-links a{color:var(--o-700);font-weight:500;font-size:.78rem;
+  display:inline-flex;align-items:center;gap:5px;transition:color .16s}
+.site-footer .foot-links a:hover{color:var(--o-900)}
+.site-footer .foot-links a .icon{width:13px;height:13px}
+
+@media(max-width:560px){
+  body{font-size:15px}
+  .header-inner{height:62px}
+  .brand-mark{width:34px;height:34px}
+  .brand-text strong{font-size:.9rem}
+  .header-cta{display:none}
+  .doc-section{padding:32px 0}
+  .hero{padding:28px 22px}
+  .hero-stats{gap:22px}
+  .hero-actions .btn{width:100%;justify-content:center}
+  .dash-controls{padding:10px 14px}
+  .ctrl-actions{width:100%;margin-left:0}
+  .ctrl-actions .btn{flex:1}
+  .dash-body{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ICON SPRITE -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-shield-alert" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></symbol>
+  <symbol id="i-trending" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><path d="M19.07 4.93A10 10 0 1 0 21 12"/><path d="M15.54 8.46A5 5 0 1 0 17 12"/><path d="M12 12 3 3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5Z"/><path d="M14 2v5h5"/><path d="M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a4 4 0 0 0-4-4H2V4Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a4 4 0 0 1 4-4h6V4Z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 15l.9 2.6L22.5 18l-2.6.9L19 21l-.9-2.1L15.5 18l2.6-.4L19 15Z"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.5-2 5-2 5s3.5-.5 5-2c.8-.8.8-2.1 0-2.9a2 2 0 0 0-3-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.5-.7 8-6 11a22 22 0 0 1-4 2Z"/><path d="M9 12H4s.5-3 2-4h5"/><path d="M12 15v5s3-.5 4-2v-5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="2.5" r="1.5"/><circle cx="8.5" cy="14" r="1.2"/><circle cx="15.5" cy="14" r="1.2"/><path d="M9 18h6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4"/><path d="M4 4h12l-2 4 2 4H4"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></symbol>
+</svg>
+
+<div class="progress-bar"><span id="progress"></span></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>TestGen AI</strong>
+        <span>Documentation · Uncodemy</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="#overview">Overview</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#setup">Setup</a>
+      <a href="#engines">Engines</a>
+      <a href="#api">API</a>
+      <a href="#workflow">Workflow</a>
+    </nav>
+    <a class="header-cta" href="https://uncodemy.com/" target="_blank" rel="noopener">
+      Explore Courses <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="layout" id="top">
+<main class="doc">
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="hero-badge"><span class="pulse"></span>Uncodemy · Docs v1.0</span>
+    <h1 class="hero-title">Turn a URL and a few lines of requirements into <span class="grad">reviewed, exportable test cases</span>.</h1>
+    <p class="hero-sub">TestGen AI crawls the real page, reads your user stories or acceptance criteria, and drafts test cases a tester can review, edit, approve and export. Built on the MERN stack.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#demo">Try the demo <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a>
+      <a class="btn btn-ghost" href="#code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> View the code</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>15</strong><span>Doc sections</span></div>
+      <div class="hero-stat"><strong>03</strong><span>Generation engines</span></div>
+      <div class="hero-stat"><strong>01</strong><span>Command to start</span></div>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section class="demo-section" id="demo">
+    <div class="kicker">
+      <span class="kicker-text"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Interactive Demo</span>
+    </div>
+    <h2>Watch the generation console work</h2>
+    <p class="lead">Pick an engine, then click <strong>Generate test cases</strong> to see new drafts arrive in real time. Approve a case to mark it ready for export.</p>
+
+    <div class="demo-trigger" id="demoTrigger">
+      <p>Ready to see how TestGen AI works?</p>
+      <button class="btn btn-primary" id="showDemoBtn">Show Demo <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+    </div>
+
+    <div class="demo-ui" id="demoUI">
+      <div class="demo-header">
+        <h4>
+          <span class="d-icon"><svg class="icon"><use href="#i-bot"/></svg></span>
+          TestGen AI — Generation Console
+        </h4>
+        <button class="close-demo" id="closeDemoBtn" aria-label="Close demo">&times;</button>
+      </div>
+
+      <div class="dash-controls">
+        <div class="ctrl-group">
+          <label for="rangeSelect">Engine</label>
+          <select class="ctrl-select" id="rangeSelect">
+            <option value="auto">Automatic (AI + fallback)</option>
+            <option value="ai">AI engine</option>
+            <option value="rules">Rule engine</option>
+          </select>
+        </div>
+        <div class="ctrl-actions">
+          <button class="btn btn-primary" id="runBtn">
+            <svg class="icon"><use href="#i-sparkles"/></svg> Generate test cases
+          </button>
+          <button class="btn btn-ghost" id="exportBtn">
+            <svg class="icon"><use href="#i-download"/></svg> Export CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="dash-body">
+
+        <!-- KPI row -->
+        <div class="kpi-row">
+          <div class="kpi-card">
+            <div class="k-label"><svg class="icon"><use href="#i-file-text"/></svg>Projects</div>
+            <div class="k-value" id="kpiProjects">12</div>
+            <div class="k-sub"><span class="trend up">↑ 2</span> this week</div>
+          </div>
+          <div class="kpi-card">
+            <div class="k-label"><svg class="icon"><use href="#i-list"/></svg>Test cases</div>
+            <div class="k-value" id="kpiCases">248</div>
+            <div class="k-sub"><span class="trend up">↑ 36</span> generated today</div>
+          </div>
+          <div class="kpi-card approved">
+            <div class="k-label"><svg class="icon"><use href="#i-check-circle"/></svg>Approved</div>
+            <div class="k-value" id="kpiApproved">142</div>
+            <div class="k-sub">ready to export</div>
+          </div>
+          <div class="kpi-card pending">
+            <div class="k-label"><svg class="icon"><use href="#i-flag"/></svg>Pending review</div>
+            <div class="k-value" id="kpiPending">106</div>
+            <div class="k-sub">drafts awaiting triage</div>
+          </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="trend-card">
+          <div class="trend-head">
+            <h5>Test cases by type</h5>
+            <span class="h-sub" id="chartSub">last generation run</span>
+          </div>
+          <div class="trend-legend">
+            <span class="leg"><span class="leg-dot ok"></span>Generated</span>
+            <span class="leg"><span class="leg-dot bad"></span>Flagged</span>
+          </div>
+          <div id="chartWrap"></div>
+        </div>
+
+        <!-- Split: cases + projects -->
+        <div class="dash-split">
+          <div class="split-card">
+            <h5>Latest test cases <span class="h-sub" id="alertsSub">live · 5 shown</span></h5>
+            <div class="alert-feed" id="alertFeed"></div>
+          </div>
+          <div class="split-card">
+            <h5>Top projects <span class="h-sub">by case count</span></h5>
+            <table class="ip-table">
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>Cases</th>
+                  <th>Approved</th>
+                  <th>Drafts</th>
+                  <th>Engine</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="ipTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-footer">
+        <span class="pill"><span class="dot"></span> generation engine running</span>
+        <span class="foot-meta" id="footMeta">last run 2m ago · 3 engines · 248 cases total</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="doc-section" id="overview">
+    <div class="kicker">
+      <span class="kicker-num">01</span>
+      <span class="kicker-text"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg> Overview</span>
+    </div>
+    <h2>What TestGen AI does</h2>
+    <p class="lead">Writing test cases by hand is slow and easy to leave incomplete. TestGen AI reads the real page and your requirements, then drafts test cases a tester can review, edit, approve and export.</p>
+
+    <h3>Inputs</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Input</th><th>What is used</th></tr></thead>
+        <tbody>
+          <tr><td>Website URL</td><td>Forms and fields, buttons, navigation, links, images, headings, HTTPS and basic accessibility facts</td></tr>
+          <tr><td>Requirements</td><td>User stories or acceptance criteria, one per line</td></tr>
+          <tr><td>Options</td><td>Generator (automatic, AI, rules), number of cases, test types</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Outputs</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Output</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>Test cases</td><td>ID, area, title, type, priority, preconditions, steps, test data, expected result, status</td></tr>
+          <tr><td>Types</td><td>functional, negative, boundary, security, accessibility, usability, performance, compatibility</td></tr>
+          <tr><td>Exports</td><td>CSV (opens in Excel), JSON, Markdown, approved cases only</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="badge-row">
+      <span class="badge b-orange"><svg class="icon" aria-hidden="true"><use href="#i-bot"/></svg> 3 generation engines</span>
+      <span class="badge b-blue"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg> URL + requirements input</span>
+      <span class="badge b-green"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> CSV / JSON / Markdown export</span>
+      <span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Review &amp; approve workflow</span>
+    </div>
+
+    <div class="callout info">
+      <span class="ico">💡</span>
+      <div>
+        <p><strong>Who is this for?</strong></p>
+        <p>QA engineers and testers who want a head start on test design, developers exploring the MERN stack with a real AI use case, and students who want to study a working pipeline from crawl to export.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section class="doc-section" id="architecture">
+    <div class="kicker">
+      <span class="kicker-num">02</span>
+      <span class="kicker-text"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Architecture</span>
+    </div>
+    <h2>Architecture</h2>
+    <p class="lead">Six layers, from database to frontend.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Layer</th><th>Technology</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td>Database</td><td>MongoDB + Mongoose</td><td>Projects and test cases</td></tr>
+          <tr><td>API</td><td>Node.js + Express</td><td>Crawling, generation, review workflow, export</td></tr>
+          <tr><td>Crawler</td><td>Node fetch + Cheerio</td><td>Fetches the page and parses the HTML</td></tr>
+          <tr><td>AI engine</td><td>Anthropic Messages API (optional)</td><td>Writes test cases from the analysis and requirements</td></tr>
+          <tr><td>Rule engine</td><td>Plain JavaScript</td><td>Offline fallback with fixed heuristics</td></tr>
+          <tr><td>Frontend</td><td>React 18 + Vite + Recharts</td><td>Dashboard, generator, project review</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Pipeline</h3>
+    <div class="code-block">
+      <div class="code-head">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="cname">pipeline</span>
+        <button class="copy-btn">Copy</button>
+      </div>
+<pre><code><span class="tok-var">URL</span> ──► crawler.js ──► page analysis ─┐
+                                      ├─► aiGenerator.js   <span class="tok-com">(if API key is set)</span>
+Requirements ─────────────────────────┤        │ falls back on error
+                                      └─► ruleGenerator.js ◄┘
+                                               │
+                              generate.js: de-duplicate, number (TC-001…), save
+                                               │
+                              TestCase (MongoDB) ──► review UI ──► CSV / JSON / Markdown</code></pre>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section class="doc-section" id="setup">
+    <div class="kicker">
+      <span class="kicker-num">03</span>
+      <span class="kicker-text"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg> Setup</span>
+    </div>
+    <h2>Setup, step by step</h2>
+    <p class="lead">You need Node.js 18 or newer and MongoDB running locally. Docker is not required.</p>
+
+    <ol class="steps-list">
+      <li><strong>Unzip the project</strong><p>Extract <code>testgen-ai.zip</code> and open a terminal in the <code>testgen-ai</code> folder.</p></li>
+      <li><strong>Start MongoDB</strong><p>Check that <code>mongosh</code> connects.</p></li>
+      <li><strong>Install dependencies</strong><p>Run <code>npm run install:all</code>.</p></li>
+      <li><strong>Review the environment file</strong><p>Open <code>server/.env</code>. Defaults work for a local MongoDB.</p></li>
+      <li><strong>Add an AI key (optional)</strong><p>Set <code>ANTHROPIC_API_KEY</code> in <code>server/.env</code> to turn on AI generation. Skip this step to use the rule engine only.</p></li>
+      <li><strong>Start the app</strong><p>Run <code>npm run dev</code>. The API runs on <code>http://localhost:5000</code> and the app on <code>http://localhost:5173</code>. The server log says whether AI is enabled.</p></li>
+      <li><strong>Generate your first set</strong><p>Open <strong>Generate</strong>, paste a URL and some requirements, and click <strong>Generate test cases</strong>.</p></li>
+    </ol>
+
+    <div class="callout tip">
+      <span class="ico">🚀</span>
+      <div>
+        <p><strong>Open the app</strong></p>
+        <p>Go to <code>http://localhost:5173</code>. Use <strong>Preview scan</strong> on the Generate page to confirm the crawler read the page, then generate your first test cases.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOLDER STRUCTURE -->
+  <section class="doc-section" id="structure">
+    <div class="kicker">
+      <span class="kicker-num">04</span>
+      <span class="kicker-text"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg> Folder structure</span>
+    </div>
+    <h2>Folder structure</h2>
+    <div class="file-tree"><span class="dir">testgen-ai/</span>
+├─ package.json              <span class="cmt">root scripts</span>
+├─ docs/                     <span class="cmt">this documentation</span>
+├─ <span class="dir">server/</span>
+│  ├─ server.js              <span class="cmt">Express app and Mongo connection</span>
+│  ├─ .env / .env.example    <span class="cmt">configuration</span>
+│  ├─ <span class="dir">models/</span>                <span class="cmt">Project, TestCase</span>
+│  ├─ <span class="dir">routes/</span>                <span class="cmt">projects.js, testcases.js</span>
+│  └─ <span class="dir">services/</span>              <span class="cmt">crawler, aiGenerator, ruleGenerator, generate, exporter</span>
+└─ <span class="dir">client/src/</span>
+   ├─ App.jsx                <span class="cmt">sidebar, routes, AI status</span>
+   ├─ api.js                 <span class="cmt">fetch helper, test types</span>
+   ├─ <span class="dir">components/</span>          <span class="cmt">ui.jsx — shared components</span>
+   └─ <span class="dir">pages/</span>               <span class="cmt">Dashboard, Generate, Projects, ProjectDetail</span></div>
+  </section>
+
+  <!-- DATA MODELS -->
+  <section class="doc-section" id="models">
+    <div class="kicker">
+      <span class="kicker-num">05</span>
+      <span class="kicker-text"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg> Data models</span>
+    </div>
+    <h2>Data models</h2>
+
+    <h3>Project</h3>
+    <p>Fields: <code>name</code>, <code>url</code>, <code>requirements</code>, <code>pageAnalysis</code> (the last crawl result), <code>lastGenerator</code> (ai or rules) and <code>nextTcNumber</code> (used to number test cases).</p>
+
+    <h3>TestCase</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Field</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>tcId</td><td>Per project, like <code>TC-001</code>. Never reused after deletion.</td></tr>
+          <tr><td>title, area</td><td>Short title and the page area or requirement it belongs to</td></tr>
+          <tr><td>type</td><td>functional, negative, boundary, security, accessibility, usability, performance, compatibility</td></tr>
+          <tr><td>priority</td><td>P1 critical, P2 important, P3 nice to have</td></tr>
+          <tr><td>preconditions, steps, testData, expected</td><td>The executable content of the test</td></tr>
+          <tr><td>status</td><td>draft, approved or rejected</td></tr>
+          <tr><td>source</td><td>ai, rules or manual</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CRAWLER -->
+  <section class="doc-section" id="crawler">
+    <div class="kicker">
+      <span class="kicker-num">06</span>
+      <span class="kicker-text"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg> Crawler</span>
+    </div>
+    <h2>How the website is analysed</h2>
+    <p class="lead"><code>server/services/crawler.js</code> downloads the page once (15 second timeout, redirects followed) and extracts:</p>
+    <ul>
+      <li><strong>Forms:</strong> each field's label, name, type, required flag, min and max length, min, max and pattern; select options; the submit button label.</li>
+      <li><strong>Page facts:</strong> title, meta description, language, viewport tag, H1 and H2 headings, HTTP status, load time, HTTPS.</li>
+      <li><strong>Navigation and actions:</strong> nav links, buttons, link counts, external links.</li>
+      <li><strong>Accessibility basics:</strong> images without alt text, heading structure.</li>
+      <li><strong>Features:</strong> search box, cookie banner, video embeds, tables, file upload.</li>
+    </ul>
+
+    <div class="callout warn">
+      <span class="ico">⚠️</span>
+      <div>
+        <p><strong>Limit</strong></p>
+        <p>Only the HTML the server returns is read. Pages drawn entirely by JavaScript may show few forms. The tool then shows a warning; add requirements to cover those screens.</p>
+      </div>
+    </div>
+
+    <div class="callout danger">
+      <span class="ico">🛡️</span>
+      <div>
+        <p><strong>Safety</strong></p>
+        <p>Only http and https URLs are accepted. Set <code>BLOCK_PRIVATE_URLS=true</code> on any public deployment so the crawler refuses localhost and private network addresses.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGINES -->
+  <section class="doc-section" id="engines">
+    <div class="kicker">
+      <span class="kicker-num">07</span>
+      <span class="kicker-text"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg> Generation engines</span>
+    </div>
+    <h2>Generation engines</h2>
+    <p class="lead">Three modes, chosen per project.</p>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="fi"><svg class="icon"><use href="#i-sparkles"/></svg></div>
+        <h4>Automatic</h4>
+        <p>Uses the AI engine when a key is set, otherwise the rule engine. If the AI call fails, the rule engine is used and a notice explains why.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fi"><svg class="icon"><use href="#i-bot"/></svg></div>
+        <h4>AI engine</h4>
+        <p>Sends the page analysis and requirements to the Anthropic API and asks for a JSON array of test cases grounded in the real field names and limits. Fails with a clear message if no key is set.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fi"><svg class="icon"><use href="#i-sliders"/></svg></div>
+        <h4>Rule engine</h4>
+        <p>Works offline. Deterministic, so the same input gives the same output.</p>
+      </div>
+    </div>
+
+    <p>After either engine runs, <code>generate.js</code> removes titles that already exist in the project, numbers the new cases, and saves them as drafts. The number of cases is limited to between 5 and 80 per run.</p>
+    <p>AI output is checked before saving: entries without a title or steps are dropped, and invalid types or priorities are replaced with defaults.</p>
+  </section>
+
+  <!-- RULE OUTPUT -->
+  <section class="doc-section" id="rules">
+    <div class="kicker">
+      <span class="kicker-num">08</span>
+      <span class="kicker-text"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg> Rule engine output</span>
+    </div>
+    <h2>What the rule engine produces</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Source</th><th>Test cases</th></tr></thead>
+        <tbody>
+          <tr><td>Every page</td><td>Page loads, title, HTTPS redirect, load time, responsive layout, browser compatibility, mobile viewport, single H1, image alt text, keyboard navigation, colour contrast</td></tr>
+          <tr><td>Navigation and buttons</td><td>Nav links open the right pages, no broken links, external links open safely, each named button performs its action</td></tr>
+          <tr><td>Search, cookie banner, video</td><td>Results, no results, empty search; banner accept and dismiss; play and pause</td></tr>
+          <tr><td>Every form</td><td>Valid submit, empty submit, double submit, Enter key submit</td></tr>
+          <tr><td>Required field</td><td>Submit with the field empty</td></tr>
+          <tr><td>Email field</td><td>Invalid formats, valid address</td></tr>
+          <tr><td>Password field</td><td>Input is masked, weak password rejected; with a form, wrong credentials and lockout</td></tr>
+          <tr><td>Number, min or max field</td><td>Boundary values, non-numeric input</td></tr>
+          <tr><td>Max or min length</td><td>At the limit and one beyond it</td></tr>
+          <tr><td>Text fields</td><td>Script injection, SQL injection, whitespace only</td></tr>
+          <tr><td>Phone, file upload, select, checkbox</td><td>Invalid phone, bad file types and sizes, each option selectable, unticked required box</td></tr>
+          <tr><td>Each requirement line</td><td>Positive case and invalid-input case; a boundary case when it mentions limits or numbers; an access-control case when it mentions login, roles, payment or personal data</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout info">
+      <span class="ico">💡</span>
+      <div>
+        <p><strong>Rule engine limits</strong></p>
+        <p>The rule engine cannot understand business logic beyond keywords. Use the AI engine, or edit the drafts, for complex requirements.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- API -->
+  <section class="doc-section" id="api">
+    <div class="kicker">
+      <span class="kicker-num">09</span>
+      <span class="kicker-text"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> API reference</span>
+    </div>
+    <h2>API reference</h2>
+    <p class="lead">Base URL: <code>http://localhost:5000/api</code></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>GET</td><td><code>/health</code></td><td>API, database and AI status</td></tr>
+          <tr><td>POST</td><td><code>/projects/analyze</code></td><td>Body <code>{url}</code>. Returns the page analysis without saving.</td></tr>
+          <tr><td>POST</td><td><code>/projects/generate</code></td><td>Body <code>{name?, url?, requirements?, mode?, types?, count?}</code>. Creates a project and generates test cases.</td></tr>
+          <tr><td>GET</td><td><code>/projects</code></td><td>List with test case counts</td></tr>
+          <tr><td>GET</td><td><code>/projects/stats</code></td><td>Totals by type, priority, status and source</td></tr>
+          <tr><td>GET / PATCH / DELETE</td><td><code>/projects/:id</code></td><td>Read, rename or edit, delete (removes its test cases)</td></tr>
+          <tr><td>POST</td><td><code>/projects/:id/generate</code></td><td>Generate more. Add <code>replace: true</code> to replace generated cases (manual ones are kept).</td></tr>
+          <tr><td>GET</td><td><code>/projects/:id/testcases</code></td><td>Filter with <code>type, priority, status, q</code></td></tr>
+          <tr><td>POST</td><td><code>/projects/:id/testcases</code></td><td>Add a manual test case</td></tr>
+          <tr><td>POST</td><td><code>/projects/:id/testcases/bulk-status</code></td><td>Body <code>{ids, status}</code></td></tr>
+          <tr><td>POST</td><td><code>/projects/:id/testcases/bulk-delete</code></td><td>Body <code>{ids}</code></td></tr>
+          <tr><td>GET</td><td><code>/projects/:id/export</code></td><td><code>?format=csv|json|md</code>, optional <code>&amp;status=approved</code></td></tr>
+          <tr><td>PATCH / DELETE</td><td><code>/testcases/:id</code></td><td>Edit or delete one test case</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <span class="ico">⚠️</span>
+      <div>
+        <p><strong>No authentication by default</strong></p>
+        <p>The API has no login. Add authentication before exposing it to other people.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLICATION PAGES -->
+  <section class="doc-section" id="ui">
+    <div class="kicker">
+      <span class="kicker-num">10</span>
+      <span class="kicker-text"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg> Application pages</span>
+    </div>
+    <h2>Application pages</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Page</th><th>What you can do</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Dashboard</strong></td><td>See totals, charts by type and priority, and recent projects</td></tr>
+          <tr><td><strong>Generate</strong></td><td>Enter a URL and requirements, preview what the scan finds, choose engine, count and types, then generate</td></tr>
+          <tr><td><strong>Projects</strong></td><td>List and delete projects</td></tr>
+          <tr><td><strong>Project detail</strong></td><td>Search and filter test cases, expand steps, edit, approve, reject, bulk actions, add manual cases, generate more, regenerate, view page analysis, export</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section class="doc-section" id="workflow">
+    <div class="kicker">
+      <span class="kicker-num">11</span>
+      <span class="kicker-text"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg> Tester workflow</span>
+    </div>
+    <h2>The tester workflow, step by step</h2>
+
+    <ol class="steps-list">
+      <li><strong>Describe what to test</strong><p>On Generate, enter the URL and paste the requirements. Click <strong>Preview scan</strong> to check the page was read correctly.</p></li>
+      <li><strong>Choose options</strong><p>Pick the engine, the number of cases and the test types you need.</p></li>
+      <li><strong>Generate</strong><p>Click <strong>Generate test cases</strong>. You land on the project page with a notice about which engine ran.</p></li>
+      <li><strong>Review</strong><p>Expand a row to read its steps and expected result. Filter by type or priority to work in focused passes, for example P1 security first.</p></li>
+      <li><strong>Edit and add</strong><p>Fix wording, correct data or expected results, and add manual cases the generator missed.</p></li>
+      <li><strong>Approve or reject</strong><p>Select rows and use the bulk buttons. Approved cases are the ones you export for the test run.</p></li>
+      <li><strong>Fill gaps</strong><p>Use <strong>Generate more</strong> after changing the requirements. Existing titles are skipped. Use <strong>Regenerate</strong> to start the generated set over.</p></li>
+      <li><strong>Export</strong><p>Download CSV for Excel or a test management tool, JSON for automation, or Markdown for documentation.</p></li>
+    </ol>
+  </section>
+
+  <!-- CODE -->
+  <section class="doc-section" id="code">
+    <div class="kicker">
+      <span class="kicker-num">12</span>
+      <span class="kicker-text"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Code</span>
+    </div>
+    <h2>Understanding the code, block by block</h2>
+    <p class="lead">The excerpts below are representative of the real project files.</p>
+
+    <h3>12.1 — The crawler</h3>
+    <p>The crawler fetches the page once and extracts forms, page facts, navigation, accessibility basics and features.</p>
+    <div class="code-block">
+      <div class="code-head">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="cname">server/services/crawler.js</span>
+        <button class="copy-btn">Copy</button>
+      </div>
+<pre><code><span class="tok-key">export async function</span> <span class="tok-fn">analyzePage</span>(url) {
+  <span class="tok-key">const</span> res = <span class="tok-key">await</span> <span class="tok-fn">fetch</span>(url, { signal: AbortSignal.<span class="tok-fn">timeout</span>(CRAWL_TIMEOUT_MS) });
+  <span class="tok-key">const</span> html = <span class="tok-key">await</span> res.<span class="tok-fn">text</span>();
+  <span class="tok-key">const</span> $ = cheerio.<span class="tok-fn">load</span>(html);
+  <span class="tok-key">return</span> {
+    status: res.status,
+    title: $(<span class="tok-str">'title'</span>).<span class="tok-fn">text</span>().<span class="tok-fn">trim</span>(),
+    https: url.<span class="tok-fn">startsWith</span>(<span class="tok-str">'https://'</span>),
+    h1: $(<span class="tok-str">'h1'</span>).<span class="tok-fn">length</span>,
+    forms: $(<span class="tok-str">'form'</span>).<span class="tok-fn">map</span>((_, f) =&gt; <span class="tok-fn">parseForm</span>($, f)).<span class="tok-fn">get</span>(),
+    buttons: $(<span class="tok-str">'button'</span>).<span class="tok-fn">length</span>,
+    imagesWithoutAlt: $(<span class="tok-str">'img:not([alt])'</span>).<span class="tok-fn">length</span>,
+  };
+}</code></pre>
+    </div>
+
+    <h3>12.2 — De-duplication and numbering</h3>
+    <p>After either engine runs, <code>generate.js</code> removes titles that already exist, numbers the new cases, and saves them as drafts.</p>
+    <div class="code-block">
+      <div class="code-head">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="cname">server/services/generate.js</span>
+        <button class="copy-btn">Copy</button>
+      </div>
+<pre><code><span class="tok-key">export async function</span> <span class="tok-fn">saveGenerated</span>(project, cases, source) {
+  <span class="tok-key">const</span> existing = <span class="tok-key">new</span> <span class="tok-fn">Set</span>(
+    (<span class="tok-key">await</span> TestCase.<span class="tok-fn">find</span>({ project: project._id }).<span class="tok-fn">select</span>(<span class="tok-str">'title'</span>)).<span class="tok-fn">map</span>(t =&gt; t.title)
+  );
+  <span class="tok-key">let</span> n = project.nextTcNumber;
+  <span class="tok-key">const</span> docs = [];
+  <span class="tok-key">for</span> (<span class="tok-key">const</span> c <span class="tok-key">of</span> cases) {
+    <span class="tok-key">if</span> (!c.title || existing.<span class="tok-fn">has</span>(c.title)) <span class="tok-key">continue</span>;
+    docs.<span class="tok-fn">push</span>({ ...c, tcId: <span class="tok-str">`TC-${String(n++).padStart(3,'0')}`</span>,
+                    status: <span class="tok-str">'draft'</span>, source, project: project._id });
+    existing.<span class="tok-fn">add</span>(c.title);
+  }
+  <span class="tok-key">await</span> TestCase.<span class="tok-fn">insertMany</span>(docs);
+  project.nextTcNumber = n;
+  <span class="tok-key">await</span> project.<span class="tok-fn">save</span>();
+  <span class="tok-key">return</span> docs.length;
+}</code></pre>
+    </div>
+
+    <h3>12.3 — The exporter</h3>
+    <p>One helper writes CSV, JSON or Markdown, and can restrict output to approved cases.</p>
+    <div class="code-block">
+      <div class="code-head">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="cname">server/services/exporter.js</span>
+        <button class="copy-btn">Copy</button>
+      </div>
+<pre><code><span class="tok-key">export function</span> <span class="tok-fn">toCsv</span>(cases) {
+  <span class="tok-key">const</span> head = [<span class="tok-str">'tcId'</span>,<span class="tok-str">'title'</span>,<span class="tok-str">'type'</span>,<span class="tok-str">'priority'</span>,<span class="tok-str">'steps'</span>,<span class="tok-str">'expected'</span>,<span class="tok-str">'status'</span>];
+  <span class="tok-key">const</span> rows = cases.<span class="tok-fn">map</span>(c =&gt; head.<span class="tok-fn">map</span>(k =&gt; <span class="tok-fn">quote</span>(c[k])).<span class="tok-fn">join</span>(<span class="tok-str">','</span>));
+  <span class="tok-key">return</span> [head.<span class="tok-fn">join</span>(<span class="tok-str">','</span>), ...rows].<span class="tok-fn">join</span>(<span class="tok-str">'\n'</span>);
+}
+<span class="tok-key">function</span> <span class="tok-fn">quote</span>(v) {
+  <span class="tok-key">const</span> s = Array.<span class="tok-fn">isArray</span>(v) ? v.<span class="tok-fn">join</span>(<span class="tok-str">' | '</span>) : String(v ?? <span class="tok-str">''</span>);
+  <span class="tok-key">return</span> <span class="tok-str">`"${s.replace(/"/g,'""')}"`</span>;
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- CONFIG -->
+  <section class="doc-section" id="config">
+    <div class="kicker">
+      <span class="kicker-num">13</span>
+      <span class="kicker-text"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg> Configuration</span>
+    </div>
+    <h2>Configuration</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Variable</th><th>Default</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>PORT</code></td><td>5000</td><td>API port</td></tr>
+          <tr><td><code>MONGO_URI</code></td><td>mongodb://127.0.0.1:27017/testgen-ai</td><td>Database connection</td></tr>
+          <tr><td><code>ANTHROPIC_API_KEY</code></td><td>empty</td><td>Enables the AI engine. Keep it on the server only.</td></tr>
+          <tr><td><code>ANTHROPIC_MODEL</code></td><td>claude-sonnet-5-5</td><td>Model used for generation</td></tr>
+          <tr><td><code>CRAWL_TIMEOUT_MS</code></td><td>15000</td><td>Time limit for fetching a page</td></tr>
+          <tr><td><code>BLOCK_PRIVATE_URLS</code></td><td>false</td><td>Refuse localhost and private network URLs</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Restart the server after editing <code>.env</code>. AI calls use your API account and are billed there.</p>
+  </section>
+
+  <!-- PRODUCTION BUILD -->
+  <section class="doc-section" id="deploy">
+    <div class="kicker">
+      <span class="kicker-num">14</span>
+      <span class="kicker-text"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg> Production build</span>
+    </div>
+    <h2>Production build</h2>
+
+    <ol class="steps-list">
+      <li><strong>Build the frontend</strong><p>Run <code>npm run build</code>.</p></li>
+      <li><strong>Configure</strong><p>Set <code>MONGO_URI</code> to your database, add the API key, and set <code>BLOCK_PRIVATE_URLS=true</code>.</p></li>
+      <li><strong>Start</strong><p>Run <code>npm start</code>. Express serves the API and the built app on one port.</p></li>
+      <li><strong>Protect it</strong><p>Use HTTPS and add authentication. Without it anyone who can open the app can spend your AI credits and make your server fetch URLs.</p></li>
+    </ol>
+  </section>
+
+  <!-- TROUBLESHOOTING + EXTENDING -->
+  <section class="doc-section" id="troubleshoot">
+    <div class="kicker">
+      <span class="kicker-num">15</span>
+      <span class="kicker-text"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg> Troubleshooting &amp; extending</span>
+    </div>
+    <h2>Troubleshooting</h2>
+
+    <div class="faq">
+      <details>
+        <summary>MongoDB connection failed</summary>
+        <div class="faq-body"><p>Start MongoDB and check <code>MONGO_URI</code>.</p></div>
+      </details>
+      <details>
+        <summary>"Could not fetch the website"</summary>
+        <div class="faq-body"><p>Check the URL and your network. Some sites block automated requests; add requirements and generate from those.</p></div>
+      </details>
+      <details>
+        <summary>Few or no forms found</summary>
+        <div class="faq-body"><p>The page is probably built in the browser. Add requirements describing the screens.</p></div>
+      </details>
+      <details>
+        <summary>"AI mode needs ANTHROPIC_API_KEY"</summary>
+        <div class="faq-body"><p>Add the key in <code>server/.env</code> and restart, or choose Automatic or Rule engine.</p></div>
+      </details>
+      <details>
+        <summary>Notice says AI generation failed</summary>
+        <div class="faq-body"><p>Read the message (invalid key, rate limit, or no credit). The rule engine result was saved instead.</p></div>
+      </details>
+      <details>
+        <summary>AI response could not be read</summary>
+        <div class="faq-body"><p>Try again or lower the number of cases; very large outputs can be cut off.</p></div>
+      </details>
+      <details>
+        <summary>Generate more adds nothing</summary>
+        <div class="faq-body"><p>All generated titles already exist. Change the requirements or the URL, or use Regenerate.</p></div>
+      </details>
+      <details>
+        <summary>CSV looks garbled in Excel</summary>
+        <div class="faq-body"><p>Use Data &gt; From Text/CSV and choose UTF-8, or open the Markdown or JSON export.</p></div>
+      </details>
+    </div>
+
+    <h3>Extending the project</h3>
+    <ul>
+      <li><strong>Crawl several pages:</strong> follow same-site links in <code>crawler.js</code> and merge the results.</li>
+      <li><strong>Render JavaScript pages:</strong> replace the fetch call with a headless browser such as Playwright.</li>
+      <li><strong>Automation scripts:</strong> add an endpoint that turns approved cases into Playwright or Selenium code.</li>
+      <li><strong>Upload requirements:</strong> accept PDF or Word documents and extract the text.</li>
+      <li><strong>Test management:</strong> push approved cases to Jira, TestRail or Xray.</li>
+      <li><strong>Users and teams:</strong> add login, roles and per-user projects.</li>
+      <li><strong>Run tracking:</strong> record pass, fail and blocked results per test run.</li>
+    </ul>
+  </section>
+
+</main>
+
+<!-- TOC RAIL -->
+<aside class="rail" aria-label="Table of contents">
+  <nav class="toc">
+    <h4><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg> On this page</h4>
+    <ol>
+      <li><a href="#demo" class="active"><span class="toc-num">01</span> Demo</a></li>
+      <li><a href="#overview"><span class="toc-num">02</span> Overview</a></li>
+      <li><a href="#architecture"><span class="toc-num">03</span> Architecture</a></li>
+      <li><a href="#setup"><span class="toc-num">04</span> Setup</a></li>
+      <li><a href="#structure"><span class="toc-num">05</span> Folder structure</a></li>
+      <li><a href="#models"><span class="toc-num">06</span> Data models</a></li>
+      <li><a href="#crawler"><span class="toc-num">07</span> Crawler</a></li>
+      <li><a href="#engines"><span class="toc-num">08</span> Generation engines</a></li>
+      <li><a href="#rules"><span class="toc-num">09</span> Rule engine output</a></li>
+      <li><a href="#api"><span class="toc-num">10</span> API reference</a></li>
+      <li><a href="#ui"><span class="toc-num">11</span> Application pages</a></li>
+      <li><a href="#workflow"><span class="toc-num">12</span> Tester workflow</a></li>
+      <li><a href="#code"><span class="toc-num">13</span> Code</a></li>
+      <li><a href="#config"><span class="toc-num">14</span> Configuration</a></li>
+      <li><a href="#deploy"><span class="toc-num">15</span> Production build</a></li>
+      <li><a href="#troubleshoot"><span class="toc-num">16</span> Troubleshooting</a></li>
+    </ol>
+  </nav>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <p><strong>TestGen AI</strong> — an AI test case generator project by <strong>Uncodemy</strong>.</p>
+  <div class="foot-links">
+    <a href="https://uncodemy.com/" target="_blank" rel="noopener">Uncodemy <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    <a href="https://www.mongodb.com/" target="_blank" rel="noopener">MongoDB</a>
+    <a href="https://expressjs.com/" target="_blank" rel="noopener">Express</a>
+    <a href="https://recharts.org/" target="_blank" rel="noopener">Recharts</a>
+  </div>
+</footer>
+
+<script>
+/* ---------- reading progress ---------- */
+const progress = document.getElementById('progress');
+function onScroll(){
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+  progress.style.width = pct + '%';
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+window.addEventListener('resize', onScroll);
+onScroll();
+
+/* ---------- TOC active state ---------- */
+const tocLinks = [...document.querySelectorAll('.toc a')];
+const sections = tocLinks
+  .map(a => document.querySelector(a.getAttribute('href')))
+  .filter(Boolean);
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const id = '#' + e.target.id;
+    tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+  });
+}, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+sections.forEach(s => io.observe(s));
+
+/* ---------- copy buttons ---------- */
+document.querySelectorAll('.copy-btn').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    const pre = btn.closest('.code-block').querySelector('pre');
+    if (!pre) return;
+    try {
+      await navigator.clipboard.writeText(pre.innerText);
+      const old = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = old; }, 1400);
+    } catch {}
+  });
+});
+
+/* ---------- demo open/close ---------- */
+const demoUI = document.getElementById('demoUI');
+const demoTrigger = document.getElementById('demoTrigger');
+document.getElementById('showDemoBtn').addEventListener('click', () => {
+  demoTrigger.style.display = 'none';
+  demoUI.classList.add('active');
+  demoUI.scrollIntoView({behavior:'smooth', block:'start'});
+  renderChart();
+  renderAlerts();
+  renderIps();
+});
+document.getElementById('closeDemoBtn').addEventListener('click', () => {
+  demoUI.classList.remove('active');
+  demoTrigger.style.display = '';
+});
+
+/* ============================================================
+   DEMO — DATA
+   ============================================================ */
+
+const CHART_DATA = {
+  'auto': [
+    { l:'Func', ok: 84, bad: 6  },
+    { l:'Neg',  ok: 52, bad: 4  },
+    { l:'Bnd',  ok: 30, bad: 2  },
+    { l:'Sec',  ok: 26, bad: 3  },
+    { l:'A11y', ok: 22, bad: 1  },
+    { l:'Usab', ok: 18, bad: 2  },
+    { l:'Perf', ok: 10, bad: 1  },
+    { l:'Comp', ok: 6,  bad: 0  },
+  ],
+  'ai': [
+    { l:'Func', ok: 92, bad: 4  },
+    { l:'Neg',  ok: 58, bad: 2  },
+    { l:'Bnd',  ok: 34, bad: 1  },
+    { l:'Sec',  ok: 30, bad: 2  },
+    { l:'A11y', ok: 24, bad: 1  },
+    { l:'Usab', ok: 20, bad: 1  },
+    { l:'Perf', ok: 12, bad: 0  },
+    { l:'Comp', ok: 8,  bad: 0  },
+  ],
+  'rules': [
+    { l:'Func', ok: 70, bad: 8  },
+    { l:'Neg',  ok: 44, bad: 6  },
+    { l:'Bnd',  ok: 26, bad: 4  },
+    { l:'Sec',  ok: 20, bad: 3  },
+    { l:'A11y', ok: 18, bad: 2  },
+    { l:'Usab', ok: 14, bad: 3  },
+    { l:'Perf', ok: 8,  bad: 2  },
+    { l:'Comp', ok: 4,  bad: 1  },
+  ],
+};
+
+const KPIS = {
+  'auto':  { projects: '12', cases: '248', approved: '142', pending: '106' },
+  'ai':    { projects: '12', cases: '278', approved: '160', pending: '118' },
+  'rules': { projects: '12', cases: '204', approved: '118', pending: '86'  },
+};
+
+let ALERTS = [
+  { severity: 'critical', rule: 'TC-249', ip: 'Checkout', user: 'security', desc: 'Payment form rejects script injection in the card name field.', time: '2m', isNew: false },
+  { severity: 'high',     rule: 'TC-250', ip: 'Login', user: 'negative', desc: 'Login rejects wrong credentials after 5 attempts and locks the account.', time: '8m', isNew: false },
+  { severity: 'high',     rule: 'TC-251', ip: 'Signup', user: 'boundary', desc: 'Password field accepts exactly 8 characters and rejects 7.', time: '11m', isNew: false },
+  { severity: 'medium',   rule: 'TC-252', ip: 'Search', user: 'usability', desc: 'Empty search shows a helpful message and no results.', time: '19m', isNew: false },
+  { severity: 'high',     rule: 'TC-253', ip: 'Profile', user: 'accessibility', desc: 'All images on the profile page have descriptive alt text.', time: '34m', isNew: false },
+];
+
+let IPS = [
+  { ip: 'Checkout', score: 92, fails: 42, accts: 8, alerts: 4, blocked: false },
+  { ip: 'Login',    score: 78, fails: 34, accts: 6, alerts: 3, blocked: false },
+  { ip: 'Signup',   score: 64, fails: 22, accts: 5, alerts: 2, blocked: false },
+  { ip: 'Search',   score: 52, fails: 14, accts: 3, alerts: 2, blocked: false },
+  { ip: 'Profile',  score: 41, fails: 10, accts: 2, alerts: 1, blocked: false },
+  { ip: 'Cart',     score: 28, fails:  6, accts: 1, alerts: 0, blocked: false },
+];
+
+const NEW_ALERT_POOL = [
+  { severity: 'critical', rule: 'TC-254', ip: 'Checkout', user: 'security', desc: 'Card number field rejects SQL injection payloads.' },
+  { severity: 'high',     rule: 'TC-255', ip: 'Signup', user: 'boundary', desc: 'Email field rejects addresses longer than 254 characters.' },
+  { severity: 'medium',   rule: 'TC-256', ip: 'Search', user: 'usability', desc: 'Search results page shows a pagination control when more than 20 results match.' },
+  { severity: 'critical', rule: 'TC-257', ip: 'Login', user: 'security', desc: 'Session token is invalidated after logout.' },
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const state = { range: 'auto', alertIndex: 0 };
+
+/* ============================================================
+   CHART RENDERING
+   ============================================================ */
+function smoothPath(pts) {
+  if (pts.length < 2) return '';
+  let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[i + 2] || p2;
+    const cp1x = p1.x + (p2.x - p0.x) / 6;
+    const cp1y = p1.y + (p2.y - p0.y) / 6;
+    const cp2x = p2.x - (p3.x - p1.x) / 6;
+    const cp2y = p2.y - (p3.y - p1.y) / 6;
+    d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+  }
+  return d;
+}
+
+function renderChart() {
+  const data = CHART_DATA[state.range];
+  const wrap = document.getElementById('chartWrap');
+  const W = 900, H = 260, pad = { t: 16, r: 24, b: 40, l: 56 };
+  const iw = W - pad.l - pad.r;
+  const ih = H - pad.t - pad.b;
+  const n = data.length;
+  const yMaxOk  = Math.max(...data.map(d => d.ok));
+  const yMaxBad = Math.max(...data.map(d => d.bad));
+  const yMax = Math.max(yMaxOk, yMaxBad) * 1.15;
+
+  const x = i => pad.l + (n > 1 ? i / (n - 1) : 0.5) * iw;
+  const y = v => pad.t + ih - (v / yMax) * ih;
+
+  const okPts = data.map((d, i) => ({ x: x(i), y: y(d.ok) }));
+  const badPts = data.map((d, i) => ({ x: x(i), y: y(d.bad) }));
+
+  const okPath = smoothPath(okPts);
+  const badPath = smoothPath(badPts);
+  const badArea = badPath + ` L ${x(n-1).toFixed(1)} ${(pad.t + ih).toFixed(1)} L ${x(0).toFixed(1)} ${(pad.t + ih).toFixed(1)} Z`;
+
+  const gridLines = [];
+  const steps = 4;
+  for (let i = 0; i <= steps; i++) {
+    const v = Math.round(yMax * i / steps);
+    gridLines.push(
+      `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/>` +
+      `<text x="${pad.l - 10}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${
+        v >= 1000 ? (v/1000).toFixed(1) + 'k' : v
+      }</text>`
+    );
+  }
+
+  const every = Math.max(1, Math.ceil(n / 8));
+  const xLabels = [];
+  for (let i = 0; i < n; i += every) {
+    xLabels.push(`<text x="${x(i).toFixed(1)}" y="${H - pad.b + 20}" text-anchor="middle">${data[i].l}</text>`);
+  }
+
+  wrap.innerHTML = `
+    <svg class="trend-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Test cases by type">
+      <defs>
+        <linearGradient id="badGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#dc2626" stop-opacity="0.20"/>
+          <stop offset="100%" stop-color="#dc2626" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g class="chart-grid">${gridLines.join('')}</g>
+      <path class="chart-area-bad" d="${badArea}"/>
+      <path class="chart-line-ok" id="lineOk" d="${okPath}"/>
+      <path class="chart-line-bad" id="lineBad" d="${badPath}"/>
+      <g class="chart-axis">${xLabels.join('')}</g>
+    </svg>`;
+
+  ['lineOk','lineBad'].forEach(id => {
+    const p = document.getElementById(id);
+    if (!p) return;
+    const len = p.getTotalLength();
+    p.style.strokeDasharray = len;
+    p.style.strokeDashoffset = len;
+    p.style.transition = 'none';
+    requestAnimationFrame(() => {
+      p.style.transition = 'stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)';
+      p.style.strokeDashoffset = 0;
+    });
+  });
+
+  const sub = document.getElementById('chartSub');
+  sub.textContent = state.range === 'auto' ? 'automatic engine · AI + fallback'
+                 : state.range === 'ai'  ? 'AI engine · Anthropic'
+                 : 'rule engine · offline';
+
+  const k = KPIS[state.range];
+  document.getElementById('kpiProjects').textContent = k.projects;
+  document.getElementById('kpiCases').textContent = k.cases;
+  document.getElementById('kpiApproved').textContent = k.approved;
+  document.getElementById('kpiPending').textContent = k.pending;
+
+  document.getElementById('footMeta').textContent =
+    `last run 2m ago · 3 engines · ${k.cases} cases total`;
+}
+
+/* ============================================================
+   TEST CASE FEED
+   ============================================================ */
+function renderAlerts() {
+  const feed = document.getElementById('alertFeed');
+  feed.innerHTML = ALERTS.map((a, i) => `
+    <div class="alert-item ${a.isNew ? 'new' : ''}" data-idx="${i}">
+      <div class="a-top">
+        <span class="sev ${a.severity}">${a.severity}</span>
+        <span class="a-rule">${a.rule}</span>
+        <span class="a-time">${a.time}</span>
+      </div>
+      <div class="a-desc"><strong>${a.ip}</strong> · ${a.user} — ${a.desc}</div>
+    </div>
+  `).join('');
+  document.getElementById('alertsSub').textContent = `live · ${ALERTS.length} shown`;
+}
+
+/* ============================================================
+   PROJECTS TABLE
+   ============================================================ */
+function renderIps() {
+  const tbody = document.getElementById('ipTbody');
+  tbody.innerHTML = IPS.map((r, i) => {
+    const level = r.score >= 80 ? 'critical' : r.score >= 55 ? 'high' : r.score >= 30 ? 'medium' : 'low';
+    return `
+      <tr class="${r.blocked ? 'blocked' : ''}" data-idx="${i}">
+        <td>${r.ip}</td>
+        <td>
+          <div class="score-cell">
+            <div class="score-bar"><div class="score-fill ${level}" style="width:0%" data-w="${r.score}"></div></div>
+            <span class="score-num">${r.score}</span>
+          </div>
+        </td>
+        <td>${r.fails}</td>
+        <td>${r.accts}</td>
+        <td>${r.alerts}</td>
+        <td>
+          <button class="block-btn ${r.blocked ? 'blocked' : ''}" data-ip="${r.ip}">
+            ${r.blocked ? 'Approved' : 'Approve'}
+          </button>
+        </td>
+      </tr>`;
+  }).join('');
+
+  requestAnimationFrame(() => {
+    tbody.querySelectorAll('.score-fill[data-w]').forEach(el => {
+      el.style.width = el.dataset.w + '%';
+    });
+  });
+
+  tbody.querySelectorAll('.block-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const ip = btn.dataset.ip;
+      const rec = IPS.find(r => r.ip === ip);
+      if (!rec || rec.blocked) return;
+      rec.blocked = true;
+      btn.classList.add('blocked');
+      btn.textContent = 'Approved';
+      btn.closest('tr').classList.add('blocked');
+    });
+  });
+}
+
+/* ============================================================
+   CONTROLS
+   ============================================================ */
+document.getElementById('rangeSelect').addEventListener('change', (e) => {
+  state.range = e.target.value;
+  renderChart();
+});
+
+document.getElementById('runBtn').addEventListener('click', () => {
+  const btn = document.getElementById('runBtn');
+  const old = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<svg class="icon"><use href="#i-refresh"/></svg> Generating…';
+
+  setTimeout(() => {
+    const template = NEW_ALERT_POOL[state.alertIndex % NEW_ALERT_POOL.length];
+    state.alertIndex++;
+    const newAlert = { ...template, time: 'just now', isNew: true };
+
+    ALERTS.forEach(a => a.isNew = false);
+    ALERTS.unshift(newAlert);
+
+    const kpiCases = document.getElementById('kpiCases');
+    const cur = parseInt(kpiCases.textContent.replace(/,/g,''), 10) || 0;
+    kpiCases.textContent = cur + 1;
+    kpiCases.classList.add('flash');
+    setTimeout(() => kpiCases.classList.remove('flash'), 700);
+
+    const kpiPending = document.getElementById('kpiPending');
+    const p = parseInt(kpiPending.textContent.replace(/,/g,''), 10) || 0;
+    kpiPending.textContent = p + 1;
+
+    const rec = IPS.find(r => r.ip === newAlert.ip);
+    if (rec) {
+      rec.alerts += 1;
+      rec.fails += Math.floor(Math.random() * 4) + 1;
+      rec.score = Math.min(100, Math.round(
+        Math.min(rec.fails * 1.5, 35) +
+        Math.min(rec.accts * 2, 15) +
+        Math.min(rec.alerts * 12, 50)
+      ));
+      IPS.sort((a, b) => b.score - a.score);
+    }
+
+    renderAlerts();
+    renderIps();
+
+    btn.disabled = false;
+    btn.innerHTML = old;
+  }, 900);
+});
+
+document.getElementById('exportBtn').addEventListener('click', () => {
+  const btn = document.getElementById('exportBtn');
+  const old = btn.innerHTML;
+  btn.innerHTML = '<svg class="icon"><use href="#i-check"/></svg> Exported';
+  setTimeout(() => { btn.innerHTML = old; }, 1500);
+});
+
+if (demoUI.classList.contains('active')) {
+  renderChart(); renderAlerts(); renderIps();
+}
+</script>
+</body>
+</html>

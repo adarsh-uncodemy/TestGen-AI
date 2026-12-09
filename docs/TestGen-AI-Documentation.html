@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestGen AI – Project Documentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fff7ec;--cream2:#fdeedb;--ink:#2b1d12;--muted:#7d6a58;--line:#f0dfca;--orange:#f97316;--grad:linear-gradient(135deg,#f97316,#fbbf24);}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font-family:Poppins,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;font-size:15px}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.25}
+.layout{display:flex;min-height:100vh}
+aside{width:270px;background:#2b1d12;color:#e7cfae;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0}
+aside .brand{font-family:'Space Grotesk';font-size:22px;font-weight:700;color:#fff;margin-bottom:4px}
+aside small{color:#c9ac8a;display:block;margin-bottom:22px}
+aside a{display:block;color:#e7cfae;text-decoration:none;padding:7px 12px;border-radius:10px;font-size:13.5px}
+aside a:hover{background:rgba(255,255,255,.08)}
+aside a:focus-visible,.btn:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}
+main{flex:1;min-width:0;max-width:980px;padding:0 48px 80px}
+.hero{background:var(--grad);color:#fff;border-radius:0 0 28px 28px;padding:54px 44px;margin:0 -48px 36px}
+.hero h1{font-size:42px;margin:0 0 8px}
+.hero p{margin:0;max-width:620px;font-size:16px;opacity:.95}
+section{margin-bottom:44px}
+h2{font-size:26px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}
+p,li{max-width:76ch}
+code{font-family:ui-monospace,Menlo,monospace;background:var(--cream2);padding:2px 6px;border-radius:6px;font-size:13px}
+pre{background:#2b1d12;color:#fde7c8;padding:16px 18px;border-radius:14px;overflow-x:auto;font-size:13px;line-height:1.6}
+pre code{background:none;padding:0;color:inherit}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0 18px;font-size:13.5px}
+th{background:var(--cream2);text-align:left;padding:10px 12px;font-weight:600}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.tw{overflow-x:auto}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px 16px 62px;margin-bottom:12px}
+.steps>li::before{content:counter(s);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;font:700 14px 'Space Grotesk';display:grid;place-items:center}
+.steps>li b{display:block;font-family:'Space Grotesk';font-size:16px;margin-bottom:2px}
+.note{background:#fff;border-left:5px solid var(--orange);padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.critical{background:#fee2e2;color:#b91c1c}.high{background:#ffedd5;color:#c2410c}.medium{background:#fef3c7;color:#a16207}.low{background:#dcfce7;color:#15803d}
+.tree{white-space:pre}
+@media(max-width:900px){aside{display:none}main{padding:0 20px 60px}.hero{margin:0 -20px 28px;padding:36px 22px}.hero h1{font-size:30px}}
+@media print{aside{display:none}.hero{background:none;color:#000;padding:0;margin:0}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">TestGen AI</div><small>Project documentation</small>
+  <a href="#overview">1. Overview</a>
+  <a href="#architecture">2. Architecture</a>
+  <a href="#setup">3. Setup, step by step</a>
+  <a href="#structure">4. Folder structure</a>
+  <a href="#models">5. Data models</a>
+  <a href="#crawler">6. How the website is analysed</a>
+  <a href="#engines">7. Generation engines</a>
+  <a href="#rules">8. What the rule engine produces</a>
+  <a href="#api">9. API reference</a>
+  <a href="#ui">10. Application pages</a>
+  <a href="#workflow">11. Tester workflow</a>
+  <a href="#config">12. Configuration</a>
+  <a href="#deploy">13. Production build</a>
+  <a href="#troubleshoot">14. Troubleshooting</a>
+  <a href="#extend">15. Extending the project</a>
+</aside>
+<main>
+<div class="hero">
+  <h1>TestGen AI</h1>
+  <p>AI test case generator built on the MERN stack. Give it a website URL, written requirements, or both, and it produces reviewed, exportable test cases.</p>
+</div>
+
+<section id="overview">
+<h2>1. Overview</h2>
+<p>Writing test cases by hand is slow and easy to leave incomplete. TestGen AI reads the real page and your requirements, then drafts test cases a tester can review, edit, approve and export.</p>
+<table><tr><th>Input</th><th>What is used</th></tr>
+<tr><td>Website URL</td><td>Forms and fields, buttons, navigation, links, images, headings, HTTPS and basic accessibility facts</td></tr>
+<tr><td>Requirements</td><td>User stories or acceptance criteria, one per line</td></tr>
+<tr><td>Options</td><td>Generator (automatic, AI, rules), number of cases, test types</td></tr></table>
+<table><tr><th>Output</th><th>Details</th></tr>
+<tr><td>Test cases</td><td>ID, area, title, type, priority, preconditions, steps, test data, expected result, status</td></tr>
+<tr><td>Types</td><td>functional, negative, boundary, security, accessibility, usability, performance, compatibility</td></tr>
+<tr><td>Exports</td><td>CSV (opens in Excel), JSON, Markdown, approved cases only</td></tr></table>
+</section>
+
+<section id="architecture">
+<h2>2. Architecture</h2>
+<table><tr><th>Layer</th><th>Technology</th><th>Role</th></tr>
+<tr><td>Database</td><td>MongoDB + Mongoose</td><td>Projects and test cases</td></tr>
+<tr><td>API</td><td>Node.js + Express</td><td>Crawling, generation, review workflow, export</td></tr>
+<tr><td>Crawler</td><td>Node fetch + Cheerio</td><td>Fetches the page and parses the HTML</td></tr>
+<tr><td>AI engine</td><td>Anthropic Messages API (optional)</td><td>Writes test cases from the analysis and requirements</td></tr>
+<tr><td>Rule engine</td><td>Plain JavaScript</td><td>Offline fallback with fixed heuristics</td></tr>
+<tr><td>Frontend</td><td>React 18 + Vite + Recharts</td><td>Dashboard, generator, project review</td></tr></table>
+<pre><code>URL ──► crawler.js ──► page analysis ─┐
+                                      ├─► aiGenerator.js   (if API key is set)
+Requirements ─────────────────────────┤        │ falls back on error
+                                      └─► ruleGenerator.js ◄┘
+                                               │
+                              generate.js: de-duplicate, number (TC-001…), save
+                                               │
+                              TestCase (MongoDB) ──► review UI ──► CSV / JSON / Markdown</code></pre>
+</section>
+
+<section id="setup">
+<h2>3. Setup, step by step</h2>
+<p>You need <b>Node.js 18 or newer</b> and <b>MongoDB</b> running locally. Docker is not required.</p>
+<ol class="steps">
+<li><b>Unzip the project</b>Extract <code>testgen-ai.zip</code> and open a terminal in the <code>testgen-ai</code> folder.</li>
+<li><b>Start MongoDB</b>Check that <code>mongosh</code> connects.</li>
+<li><b>Install dependencies</b><pre><code>npm run install:all</code></pre></li>
+<li><b>Review the environment file</b>Open <code>server/.env</code>. Defaults work for a local MongoDB.</li>
+<li><b>Add an AI key (optional)</b>Set <code>ANTHROPIC_API_KEY</code> in <code>server/.env</code> to turn on AI generation. Skip this step to use the rule engine only.</li>
+<li><b>Start the app</b><pre><code>npm run dev</code></pre>The API runs on <code>http://localhost:5000</code> and the app on <code>http://localhost:5173</code>. The server log says whether AI is enabled.</li>
+<li><b>Generate your first set</b>Open <b>Generate</b>, paste a URL and some requirements, and click <b>Generate test cases</b>.</li>
+</ol>
+</section>
+
+<section id="structure">
+<h2>4. Folder structure</h2>
+<pre class="tree"><code>testgen-ai/
+├─ package.json              root scripts
+├─ docs/                     this documentation
+├─ server/
+│  ├─ server.js              Express app and Mongo connection
+│  ├─ .env / .env.example    configuration
+│  ├─ models/                Project, TestCase
+│  ├─ routes/                projects.js, testcases.js
+│  └─ services/              crawler, aiGenerator, ruleGenerator, generate, exporter
+└─ client/src/
+   ├─ App.jsx                sidebar, routes, AI status
+   ├─ api.js                 fetch helper, test types
+   ├─ components/ui.jsx      shared components
+   └─ pages/                 Dashboard, Generate, Projects, ProjectDetail</code></pre>
+</section>
+
+<section id="models">
+<h2>5. Data models</h2>
+<h3>Project</h3>
+<p>Fields: <code>name</code>, <code>url</code>, <code>requirements</code>, <code>pageAnalysis</code> (the last crawl result), <code>lastGenerator</code> (ai or rules) and <code>nextTcNumber</code> (used to number test cases).</p>
+<h3>TestCase</h3>
+<div class="tw"><table><tr><th>Field</th><th>Notes</th></tr>
+<tr><td>tcId</td><td>Per project, like <code>TC-001</code>. Never reused after deletion.</td></tr>
+<tr><td>title, area</td><td>Short title and the page area or requirement it belongs to</td></tr>
+<tr><td>type</td><td>functional, negative, boundary, security, accessibility, usability, performance, compatibility</td></tr>
+<tr><td>priority</td><td>P1 critical, P2 important, P3 nice to have</td></tr>
+<tr><td>preconditions, steps, testData, expected</td><td>The executable content of the test</td></tr>
+<tr><td>status</td><td>draft, approved or rejected</td></tr>
+<tr><td>source</td><td>ai, rules or manual</td></tr></table></div>
+</section>
+
+<section id="crawler">
+<h2>6. How the website is analysed</h2>
+<p><code>server/services/crawler.js</code> downloads the page once (15 second timeout, redirects followed) and extracts:</p>
+<ul>
+<li><b>Forms:</b> each field's label, name, type, required flag, min and max length, min, max and pattern; select options; the submit button label.</li>
+<li><b>Page facts:</b> title, meta description, language, viewport tag, H1 and H2 headings, HTTP status, load time, HTTPS.</li>
+<li><b>Navigation and actions:</b> nav links, buttons, link counts, external links.</li>
+<li><b>Accessibility basics:</b> images without alt text, heading structure.</li>
+<li><b>Features:</b> search box, cookie banner, video embeds, tables, file upload.</li>
+</ul>
+<div class="note"><b>Limit.</b> Only the HTML the server returns is read. Pages drawn entirely by JavaScript may show few forms. The tool then shows a warning; add requirements to cover those screens.</div>
+<div class="note"><b>Safety.</b> Only http and https URLs are accepted. Set <code>BLOCK_PRIVATE_URLS=true</code> on any public deployment so the crawler refuses localhost and private network addresses.</div>
+</section>
+
+<section id="engines">
+<h2>7. Generation engines</h2>
+<table><tr><th>Mode</th><th>Behaviour</th></tr>
+<tr><td><b>Automatic</b></td><td>Uses the AI engine when a key is set, otherwise the rule engine. If the AI call fails, the rule engine is used and a notice explains why.</td></tr>
+<tr><td><b>AI engine</b></td><td>Sends the page analysis and requirements to the Anthropic API and asks for a JSON array of test cases grounded in the real field names and limits. Fails with a clear message if no key is set.</td></tr>
+<tr><td><b>Rule engine</b></td><td>Works offline. Deterministic, so the same input gives the same output.</td></tr></table>
+<p>After either engine runs, <code>generate.js</code> removes titles that already exist in the project, numbers the new cases, and saves them as drafts. The number of cases is limited to between 5 and 80 per run.</p>
+<p>AI output is checked before saving: entries without a title or steps are dropped, and invalid types or priorities are replaced with defaults.</p>
+</section>
+
+<section id="rules">
+<h2>8. What the rule engine produces</h2>
+<div class="tw"><table><tr><th>Source</th><th>Test cases</th></tr>
+<tr><td>Every page</td><td>Page loads, title, HTTPS redirect, load time, responsive layout, browser compatibility, mobile viewport, single H1, image alt text, keyboard navigation, colour contrast</td></tr>
+<tr><td>Navigation and buttons</td><td>Nav links open the right pages, no broken links, external links open safely, each named button performs its action</td></tr>
+<tr><td>Search, cookie banner, video</td><td>Results, no results, empty search; banner accept and dismiss; play and pause</td></tr>
+<tr><td>Every form</td><td>Valid submit, empty submit, double submit, Enter key submit</td></tr>
+<tr><td>Required field</td><td>Submit with the field empty</td></tr>
+<tr><td>Email field</td><td>Invalid formats, valid address</td></tr>
+<tr><td>Password field</td><td>Input is masked, weak password rejected; with a form, wrong credentials and lockout</td></tr>
+<tr><td>Number, min or max field</td><td>Boundary values, non-numeric input</td></tr>
+<tr><td>Max or min length</td><td>At the limit and one beyond it</td></tr>
+<tr><td>Text fields</td><td>Script injection, SQL injection, whitespace only</td></tr>
+<tr><td>Phone, file upload, select, checkbox</td><td>Invalid phone, bad file types and sizes, each option selectable, unticked required box</td></tr>
+<tr><td>Each requirement line</td><td>Positive case and invalid-input case; a boundary case when it mentions limits or numbers; an access-control case when it mentions login, roles, payment or personal data</td></tr></table></div>
+<p>The rule engine cannot understand business logic beyond keywords. Use the AI engine, or edit the drafts, for complex requirements.</p>
+</section>
+
+<section id="api">
+<h2>9. API reference</h2>
+<p>Base URL: <code>http://localhost:5000/api</code></p>
+<div class="tw"><table><tr><th>Method</th><th>Path</th><th>Purpose</th></tr>
+<tr><td>GET</td><td>/health</td><td>API, database and AI status</td></tr>
+<tr><td>POST</td><td>/projects/analyze</td><td>Body <code>{url}</code>. Returns the page analysis without saving.</td></tr>
+<tr><td>POST</td><td>/projects/generate</td><td>Body <code>{name?, url?, requirements?, mode?, types?, count?}</code>. Creates a project and generates test cases.</td></tr>
+<tr><td>GET</td><td>/projects</td><td>List with test case counts</td></tr>
+<tr><td>GET</td><td>/projects/stats</td><td>Totals by type, priority, status and source</td></tr>
+<tr><td>GET / PATCH / DELETE</td><td>/projects/:id</td><td>Read, rename or edit, delete (removes its test cases)</td></tr>
+<tr><td>POST</td><td>/projects/:id/generate</td><td>Generate more. Add <code>replace: true</code> to replace generated cases (manual ones are kept).</td></tr>
+<tr><td>GET</td><td>/projects/:id/testcases</td><td>Filter with <code>type, priority, status, q</code></td></tr>
+<tr><td>POST</td><td>/projects/:id/testcases</td><td>Add a manual test case</td></tr>
+<tr><td>POST</td><td>/projects/:id/testcases/bulk-status</td><td>Body <code>{ids, status}</code></td></tr>
+<tr><td>POST</td><td>/projects/:id/testcases/bulk-delete</td><td>Body <code>{ids}</code></td></tr>
+<tr><td>GET</td><td>/projects/:id/export</td><td><code>?format=csv|json|md</code>, optional <code>&amp;status=approved</code></td></tr>
+<tr><td>PATCH / DELETE</td><td>/testcases/:id</td><td>Edit or delete one test case</td></tr></table></div>
+<div class="note">The API has no login. Add authentication before exposing it to other people.</div>
+</section>
+
+<section id="ui">
+<h2>10. Application pages</h2>
+<table><tr><th>Page</th><th>What you can do</th></tr>
+<tr><td><b>Dashboard</b></td><td>See totals, charts by type and priority, and recent projects</td></tr>
+<tr><td><b>Generate</b></td><td>Enter a URL and requirements, preview what the scan finds, choose engine, count and types, then generate</td></tr>
+<tr><td><b>Projects</b></td><td>List and delete projects</td></tr>
+<tr><td><b>Project detail</b></td><td>Search and filter test cases, expand steps, edit, approve, reject, bulk actions, add manual cases, generate more, regenerate, view page analysis, export</td></tr></table>
+</section>
+
+<section id="workflow">
+<h2>11. Tester workflow, step by step</h2>
+<ol class="steps">
+<li><b>Describe what to test</b>On Generate, enter the URL and paste the requirements. Click <b>Preview scan</b> to check the page was read correctly.</li>
+<li><b>Choose options</b>Pick the engine, the number of cases and the test types you need.</li>
+<li><b>Generate</b>Click <b>Generate test cases</b>. You land on the project page with a notice about which engine ran.</li>
+<li><b>Review</b>Expand a row to read its steps and expected result. Filter by type or priority to work in focused passes, for example P1 security first.</li>
+<li><b>Edit and add</b>Fix wording, correct data or expected results, and add manual cases the generator missed.</li>
+<li><b>Approve or reject</b>Select rows and use the bulk buttons. Approved cases are the ones you export for the test run.</li>
+<li><b>Fill gaps</b>Use <b>Generate more</b> after changing the requirements. Existing titles are skipped. Use <b>Regenerate</b> to start the generated set over.</li>
+<li><b>Export</b>Download CSV for Excel or a test management tool, JSON for automation, or Markdown for documentation.</li>
+</ol>
+</section>
+
+<section id="config">
+<h2>12. Configuration</h2>
+<table><tr><th>Variable</th><th>Default</th><th>Meaning</th></tr>
+<tr><td>PORT</td><td>5000</td><td>API port</td></tr>
+<tr><td>MONGO_URI</td><td>mongodb://127.0.0.1:27017/testgen-ai</td><td>Database connection</td></tr>
+<tr><td>ANTHROPIC_API_KEY</td><td>empty</td><td>Enables the AI engine. Keep it on the server only.</td></tr>
+<tr><td>ANTHROPIC_MODEL</td><td>claude-sonnet-5-5</td><td>Model used for generation</td></tr>
+<tr><td>CRAWL_TIMEOUT_MS</td><td>15000</td><td>Time limit for fetching a page</td></tr>
+<tr><td>BLOCK_PRIVATE_URLS</td><td>false</td><td>Refuse localhost and private network URLs</td></tr></table>
+<p>Restart the server after editing <code>.env</code>. AI calls use your API account and are billed there.</p>
+</section>
+
+<section id="deploy">
+<h2>13. Production build</h2>
+<ol class="steps">
+<li><b>Build the frontend</b><pre><code>npm run build</code></pre></li>
+<li><b>Configure</b>Set <code>MONGO_URI</code> to your database, add the API key, and set <code>BLOCK_PRIVATE_URLS=true</code>.</li>
+<li><b>Start</b><pre><code>npm start</code></pre>Express serves the API and the built app on one port.</li>
+<li><b>Protect it</b>Use HTTPS and add authentication. Without it anyone who can open the app can spend your AI credits and make your server fetch URLs.</li>
+</ol>
+</section>
+
+<section id="troubleshoot">
+<h2>14. Troubleshooting</h2>
+<table><tr><th>Problem</th><th>Fix</th></tr>
+<tr><td>MongoDB connection failed</td><td>Start MongoDB and check <code>MONGO_URI</code>.</td></tr>
+<tr><td>"Could not fetch the website"</td><td>Check the URL and your network. Some sites block automated requests; add requirements and generate from those.</td></tr>
+<tr><td>Few or no forms found</td><td>The page is probably built in the browser. Add requirements describing the screens.</td></tr>
+<tr><td>"AI mode needs ANTHROPIC_API_KEY"</td><td>Add the key in <code>server/.env</code> and restart, or choose Automatic or Rule engine.</td></tr>
+<tr><td>Notice says AI generation failed</td><td>Read the message (invalid key, rate limit, or no credit). The rule engine result was saved instead.</td></tr>
+<tr><td>AI response could not be read</td><td>Try again or lower the number of cases; very large outputs can be cut off.</td></tr>
+<tr><td>Generate more adds nothing</td><td>All generated titles already exist. Change the requirements or the URL, or use Regenerate.</td></tr>
+<tr><td>CSV looks garbled in Excel</td><td>Use Data &gt; From Text/CSV and choose UTF-8, or open the Markdown or JSON export.</td></tr></table>
+</section>
+
+<section id="extend">
+<h2>15. Extending the project</h2>
+<ul>
+<li><b>Crawl several pages:</b> follow same-site links in <code>crawler.js</code> and merge the results.</li>
+<li><b>Render JavaScript pages:</b> replace the fetch call with a headless browser such as Playwright.</li>
+<li><b>Automation scripts:</b> add an endpoint that turns approved cases into Playwright or Selenium code.</li>
+<li><b>Upload requirements:</b> accept PDF or Word documents and extract the text.</li>
+<li><b>Test management:</b> push approved cases to Jira, TestRail or Xray.</li>
+<li><b>Users and teams:</b> add login, roles and per-user projects.</li>
+<li><b>Run tracking:</b> record pass, fail and blocked results per test run.</li>
+</ul>
+</section>
+</main>
+</div>
+</body>
+</html>
